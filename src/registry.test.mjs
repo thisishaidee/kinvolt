@@ -1,0 +1,43 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { generateKeyPairSigner } from '@solana/kit'
+import { HouseholdRegistry, signRedeem } from './registry.mjs'
+
+test('verified household redeems with valid signature; unverified rejected', async () => {
+  const reg = new HouseholdRegistry('compound-001-devnet')
+  const h1 = await generateKeyPairSigner()
+  const stranger = await generateKeyPairSigner()
+  reg.addHousehold(h1.address, 'Household 1', 50) // simulated kWh
+
+  // verified + valid signature -> succeeds
+  const sig = await signRedeem(h1, reg.campaignId, 12.5, 'n1')
+  const ok = reg.redeem({ wallet: h1.address, kwh: 12.5, nonce: 'n1', signature: sig })
+  assert.equal(ok.ok, true)
+  assert.equal(ok.remainingKwh, 37.5)
+
+  // replay same nonce -> rejected
+  const replay = reg.redeem({ wallet: h1.address, kwh: 12.5, nonce: 'n1', signature: sig })
+  assert.equal(replay.ok, false)
+  assert.match(replay.reason, /replay/)
+
+  // unverified wallet, even with its own valid signature -> rejected
+  const sig2 = await signRedeem(stranger, reg.campaignId, 5, 'n2')
+  const no = reg.redeem({ wallet: stranger.address, kwh: 5, nonce: 'n2', signature: sig2 })
+  assert.equal(no.ok, false)
+  assert.match(no.reason, /not a verified household/)
+
+  // verified wallet but signature from another key -> rejected
+  const sig3 = await signRedeem(stranger, reg.campaignId, 5, 'n3')
+  const forged = reg.redeem({ wallet: h1.address, kwh: 5, nonce: 'n3', signature: sig3 })
+  assert.equal(forged.ok, false)
+  assert.match(forged.reason, /invalid wallet signature/)
+
+  // over-balance -> rejected
+  const sig4 = await signRedeem(h1, reg.campaignId, 100, 'n4')
+  const over = reg.redeem({ wallet: h1.address, kwh: 100, nonce: 'n4', signature: sig4 })
+  assert.equal(over.ok, false)
+  assert.match(over.reason, /insufficient/)
+
+  assert.equal(reg.balanceKwh(h1.address), 37.5)
+  assert.equal(reg.balanceKwh(stranger.address), null)
+})
