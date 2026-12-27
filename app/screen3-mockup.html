@@ -112,14 +112,14 @@ footer{margin:34px 0 0;border-top:1px solid var(--line);padding:22px 0 34px;disp
 
 <div class="grid-main">
  <main class="card">
-  <div class="label">Power credits</div>
+  <div class="label">Power-credit simulation</div>
   <h2>Household 1</h2>
   <div class="status-row"><span class="households-label">Household status <span>· verified household wallet</span></span><span class="verified">Verified ✓</span></div>
   <div class="reserve-row"><div class="reserve-num"><span id="balance">50</span> <span>kWh available</span></div><span class="sim-tag">Simulated balance</span></div>
   <div class="balance-bar"><div class="balance-fill" id="fill"></div></div>
-  <p class="small">Each verified household received 50 kWh of simulated power credits for this demonstration. No real electricity is delivered; the balance is labelled simulated everywhere it appears.</p>
+  <p class="small">Each verified household received 50 kWh of simulated power credits for this demonstration. Clicking below changes a local simulated balance only; it does not call the registry module or submit a transaction. No real electricity is delivered.</p>
   <div class="btnrow">
-   <button class="btn amber" id="useBtn" type="button">Use 12.5 kWh</button>
+   <button class="btn amber" id="useBtn" type="button">Simulate using 12.5 kWh</button>
    <button class="btn line" id="supporterBtn" type="button">Try as an unverified supporter</button>
    <button class="btn line" id="resetBtn" type="button">Reset demonstration</button>
   </div>
@@ -135,10 +135,10 @@ footer{margin:34px 0 0;border-top:1px solid var(--line);padding:22px 0 34px;disp
   </section>
   <section class="card">
    <div class="label">Recorded devnet proof</div>
-   <h3>Registry and redemption</h3>
+   <h3>Registry snapshot and recorded receipt</h3>
    <div class="proof-links">
-    <a href="https://explorer.solana.com/tx/2zhVbb4SEbnT2XG5UKwrjopjNkT7xrT6acjzuKKKiTZGuZWm6nD8gdryNPi6a4LDA7uLP4LJs27B3S5q9dy4S9DY?cluster=devnet" target="_blank" rel="noopener"><span>Household registry anchor<small>Verified household list anchored on-chain, publicly auditable</small></span><span>↗</span></a>
-    <a href="https://explorer.solana.com/tx/5MzfEUGd18J4oX5GiXjJEzHL5QwRcT8eQ6SWPq7wcjUHmanAv9wyw7AEjZFfP64atYsBRCy3Dm5LEw7RFBebiyTc?cluster=devnet" target="_blank" rel="noopener"><span>Redemption receipt<small>Household 1 redemption recorded on devnet</small></span><span>↗</span></a>
+    <a href="https://explorer.solana.com/tx/2zhVbb4SEbnT2XG5UKwrjopjNkT7xrT6acjzuKKKiTZGuZWm6nD8gdryNPi6a4LDA7uLP4LJs27B3S5q9dy4S9DY?cluster=devnet" target="_blank" rel="noopener"><span>Registry snapshot anchor<small>Snapshot hash anchored on-chain, publicly auditable</small></span><span>↗</span></a>
+    <a href="https://explorer.solana.com/tx/5MzfEUGd18J4oX5GiXjJEzHL5QwRcT8eQ6SWPq7wcjUHmanAv9wyw7AEjZFfP64atYsBRCy3Dm5LEw7RFBebiyTc?cluster=devnet" target="_blank" rel="noopener"><span>Recorded redemption receipt<small>From the separate registry test, anchored on devnet</small></span><span>↗</span></a>
    </div>
   </section>
   <div class="note"><b>Honest limit:</b> credits in this demonstration are simulated allocations, not delivered electricity. The household registry is anchored on-chain, but credit redemption is not yet enforced by a dedicated on-chain program.</div>
@@ -157,12 +157,12 @@ useBtn.addEventListener('click',()=>{
  bad.className='msg blocked';
  if(used){ok.textContent='12.5 kWh already used in this demonstration. Reset to run it again.';ok.className='msg success show';return;}
  used=true;balance=37.5;render();
- ok.textContent='12.5 kWh used. Household 1 balance: 37.5 kWh simulated credits remaining.';
+ ok.textContent='Simulation complete: 12.5 simulated kWh used locally. Household 1 balance: 37.5 kWh simulated credits remaining. No redemption was submitted by this click.';
  ok.className='msg success show';useBtn.disabled=true;
 });
 supBtn.addEventListener('click',()=>{
  ok.className='msg success';
- bad.textContent='Rejected. This wallet is not a verified household, so it cannot spend power credits — even if it funded the roof.';
+ bad.textContent='Simulation rejected. This wallet is not a verified household, so it cannot spend power credits — even if it funded the roof.';
  bad.className='msg blocked show';
 });
 document.getElementById('resetBtn').addEventListener('click',()=>{

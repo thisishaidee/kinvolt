@@ -180,7 +180,7 @@ footer{margin-top:84px;background:var(--ink);color:#d8c6ab}
  <div class="hero-copy">
   <span class="badge">Shared solar for shared buildings</span>
   <h1>Ten households share one roof. None of them can pay for solar alone. <strong>Together, they can.</strong></h1>
-  <p class="sub">Kinvolt enables residents and supporters to jointly finance solar installations for shared buildings. Contributions are tracked transparently, and installation funds are released following verification and approval.</p>
+  <p class="sub">Kinvolt enables residents and supporters to jointly finance solar installations for shared buildings. Contributions are tracked transparently. The production design releases installation funds only after evidence review and representative approval; this devnet demonstration does not yet enforce that full process.</p>
   <div class="hero-ctas">
    <a class="btn white" href="#demo">Fund installation <span class="dot">→</span></a>
    <a class="btn ghost" href="#how">See how it works</a>
@@ -202,7 +202,7 @@ footer{margin-top:84px;background:var(--ink);color:#d8c6ab}
 <section class="block" id="how"><div class="wrap">
  <div class="label">How it works</div>
  <div class="head-row">
-  <h2 class="title">One installation, funded together, <span class="grey">released on proof</span></h2>
+  <h2 class="title">One installation, funded together, <span class="grey">paid by approval</span></h2>
   <p class="lede">The model applies to apartment blocks, shared housing, student accommodation and village compounds.</p>
  </div>
 
@@ -222,7 +222,7 @@ footer{margin-top:84px;background:var(--ink);color:#d8c6ab}
    <div class="body">
     <span class="step-n">Step 2 · Verify</span>
     <h3>Installation verification</h3>
-    <p>Following installation, designated compound representatives review and approve the work. Payment is released according to the campaign's approval requirements.</p>
+    <p>Evidence submitted, evidence reviewed, and payment authorised are separate records. In the production design, designated representatives review installation evidence before authorising payment; evidence submission and review are not yet implemented in this demonstration.</p>
     <div class="foot"><div class="num">2-of-3</div><div class="cap">Representative approvals required before payment</div></div>
    </div>
   </div>
@@ -270,17 +270,17 @@ footer{margin-top:84px;background:var(--ink);color:#d8c6ab}
 <!-- ================= PROOF ================= -->
 <section class="block" id="proof"><div class="wrap">
  <div class="label">Devnet transaction tests</div>
- <h2 class="title">Tested end to end <span class="grey">on Solana devnet</span></h2>
+ <h2 class="title">Two separate recorded tests <span class="grey">on Solana devnet</span></h2>
 
  <div class="proof">
   <div class="pcard"><div class="kicker">Test 01</div><h3>Funding and graduation</h3>
-   <p>Contributions from ten household wallets and two external supporters were recorded. A partial sell-back was also executed before the funding threshold was reached. The campaign subsequently reached its threshold and graduated.</p>
-   <a href="https://explorer.solana.com/tx/TCxUMgmppmXZzWDc6hjah8JQLPn54dgzXkVL7tBD9bDdVStqBk1nbX3q69LzsH925x2cnMwquWMb5bMKVCmggbR?cluster=devnet" target="_blank" rel="noopener">Graduation transaction ↗</a></div>
+   <p>Funding rehearsal: contributions from ten household wallets and two external supporters reached the 1.00544118 SOL threshold and graduated, after a partial sell-back. In this rehearsal the 0.904897 SOL installer allocation was withdrawn and paid through a single stand-in fee-claimer wallet, not a multisig.</p>
+   <a href="https://explorer.solana.com/tx/3xswmk5Rv5fPHcZyaxSsZw2puAqcsAXrg28vuqRtsJLzhXJQuthNvjhrZ1psUr8JvTGzK3urFeWKiEYJAypBrDvj?cluster=devnet" target="_blank" rel="noopener">Funding rehearsal graduation ↗</a></div>
   <div class="pcard"><div class="kicker">Test 02</div><h3>Multi-signature payment approval</h3>
-   <p>The installer payment, equal to 90% of the migration threshold, was approved through the configured two-of-three authority structure. A single approval was not sufficient to execute payment.</p>
+   <p>Separate multisig campaign: a smaller campaign with a 0.20108823 SOL threshold graduated, and 0.180979407 SOL (90% of that threshold) was paid to the installer through a Squads two-of-three multisig. A single approval was not sufficient to execute payment. This was a separate campaign from the 1.005 SOL funding rehearsal.</p>
    <a href="https://explorer.solana.com/tx/4GF9ghXPPM4z59nkPioiK13XTtDcet4JuAPdUViDYTm18SAhgmncir4EPrYPNuaWZUn35aU86EGrWvbTAh8uRaxM?cluster=devnet" target="_blank" rel="noopener">Payment transaction ↗</a></div>
-  <div class="pcard"><div class="kicker">Test 03</div><h3>On-chain household registry</h3>
-   <p>The verified household list is anchored on-chain, providing a publicly auditable record of eligible households.</p>
+  <div class="pcard"><div class="kicker">Test 03</div><h3>Registry snapshot anchored on-chain</h3>
+   <p>A hash of the verified-household registry snapshot is anchored on-chain, providing a publicly auditable reference. Live balances and redemption enforcement remain off-chain in this demonstration.</p>
    <a href="https://explorer.solana.com/tx/2zhVbb4SEbnT2XG5UKwrjopjNkT7xrT6acjzuKKKiTZGuZWm6nD8gdryNPi6a4LDA7uLP4LJs27B3S5q9dy4S9DY?cluster=devnet" target="_blank" rel="noopener">Registry anchor ↗</a></div>
  </div>
  <p class="small" style="margin-top:18px">Solana devnet demonstration. Transactions are recorded on devnet; power credits are simulated and no real funds are involved.</p>
@@ -290,7 +290,7 @@ footer{margin-top:84px;background:var(--ink);color:#d8c6ab}
 <div class="demo" id="demo"><div class="wrap">
  <div class="label">Interactive demonstration</div>
  <h2 class="title">Compound 001, <span class="grey">step by step</span></h2>
- <p class="lede">Recorded devnet figures, replayed in sequence. Anyone can fund the roof. Only verified households can spend the power.</p>
+ <p class="lede">Recorded devnet figures from two separate tests, replayed and simulated in sequence: the 1.005 SOL funding rehearsal and the smaller multisig payment campaign. Anyone can fund the roof. Only verified households can spend the power.</p>
 
  <div class="tabs" id="screens">
   <button class="active" data-s="fund">1 · Collective funding</button>
@@ -330,16 +330,16 @@ footer{margin-top:84px;background:var(--ink);color:#d8c6ab}
 
  <section class="screen" id="verify">
   <div class="panel">
-   <span class="chip">Installation verification · simulated evidence, recorded approval test</span>
-   <h3>Installation verification and payment approval</h3>
-   <p>Installation evidence is reviewed as a process step, and payment requires approval from at least 2 of 3 designated representatives. The multi-signature structure enforces the approval threshold; it does not by itself verify that installation work was completed.</p>
+   <span class="chip">Recorded multisig demonstration · simulated evidence review</span>
+   <h3>Recorded multisig demonstration</h3>
+   <p>Three separate records: <strong>evidence submitted</strong> (not yet implemented), <strong>evidence reviewed</strong> (simulated by the checklist below), and <strong>payment authorised</strong> (proven separately on devnet through the recorded multisig campaign). Clicking here simulates approvals only; it does not submit a transaction. The multi-signature structure enforces the approval threshold; it does not by itself verify that installation work was completed.</p>
    <div class="check" id="checks">
     <label><input type="checkbox"> Photos of panels mounted on the roof</label>
     <label><input type="checkbox"> Inverter switched on, generation reading visible</label>
     <label><input type="checkbox"> Household meters connected and tested</label>
     <label><input type="checkbox"> Installer invoice matches the agreed amount</label>
    </div>
-   <p class="small">Evidence submission is not yet implemented in this demonstration. In a production deployment, installation photographs and meter readings would be submitted for representative review.</p>
+   <p class="small">Evidence submitted: not yet implemented in this demonstration. Evidence reviewed: simulated checklist only. Payment authorised: recorded separately in the multisig campaign linked below. In a production deployment, installation photographs and meter readings would be submitted for representative review before authorisation.</p>
    <h3 style="font-size:20px">Representative approvals (2 of 3 required)</h3>
    <div class="approvers">
     <div class="appr" id="a1">Representative A<b>waiting</b></div>
@@ -347,21 +347,21 @@ footer{margin-top:84px;background:var(--ink);color:#d8c6ab}
     <div class="appr" id="a3">Representative C<b>waiting</b></div>
    </div>
    <div class="btnrow">
-    <button class="btn amber" id="approveBtn">Record approval</button>
-    <button class="btn line" id="payBtn">Attempt payment</button>
+    <button class="btn amber" id="approveBtn">Simulate approval</button>
+    <button class="btn line" id="payBtn">Attempt simulated payment</button>
    </div>
    <p id="payResult" class="small"></p>
-   <p class="small">Recorded devnet result: an installer payment equal to 90% of the migration threshold was executed after two approvals:
-   <a href="https://explorer.solana.com/tx/4GF9ghXPPM4z59nkPioiK13XTtDcet4JuAPdUViDYTm18SAhgmncir4EPrYPNuaWZUn35aU86EGrWvbTAh8uRaxM?cluster=devnet" target="_blank" rel="noopener">payment transaction ↗</a> ·
-   <a href="https://explorer.solana.com/tx/TCxUMgmppmXZzWDc6hjah8JQLPn54dgzXkVL7tBD9bDdVStqBk1nbX3q69LzsH925x2cnMwquWMb5bMKVCmggbR?cluster=devnet" target="_blank" rel="noopener">graduation transaction ↗</a></p>
+   <p class="small">Recorded on-chain payment (separate multisig campaign, 0.20108823 SOL threshold): 0.180979407 SOL was paid to the installer after two approvals:
+   <a href="https://explorer.solana.com/tx/4GF9ghXPPM4z59nkPioiK13XTtDcet4JuAPdUViDYTm18SAhgmncir4EPrYPNuaWZUn35aU86EGrWvbTAh8uRaxM?cluster=devnet" target="_blank" rel="noopener">recorded multisig payment ↗</a> ·
+   <a href="https://explorer.solana.com/tx/TCxUMgmppmXZzWDc6hjah8JQLPn54dgzXkVL7tBD9bDdVStqBk1nbX3q69LzsH925x2cnMwquWMb5bMKVCmggbR?cluster=devnet" target="_blank" rel="noopener">multisig campaign graduation ↗</a></p>
   </div>
  </section>
 
  <section class="screen" id="spend">
   <div class="panel">
-   <span class="chip">Simulated kWh · demonstration balance</span>
-   <h3>Use your power credits</h3>
-   <p>Each verified household was allocated 50 kWh of simulated power credits for this demonstration. These credits do not represent delivered electricity.</p>
+   <span class="chip">Power-credit simulation · simulated kWh balance</span>
+   <h3>Use your power credits (simulation)</h3>
+   <p>Each verified household was allocated 50 kWh of simulated power credits for this demonstration. Clicking below changes a local simulated balance only; it does not call the registry module or submit a transaction. These credits do not represent delivered electricity.</p>
    <div class="grid" style="grid-template-columns:1fr 1fr">
     <div class="stat"><span>Household 1 balance</span><b id="bal">50 kWh</b></div>
     <div class="stat"><span>Status</span><b style="color:var(--green)">Verified ✓</b></div>
@@ -371,7 +371,7 @@ footer{margin-top:84px;background:var(--ink);color:#d8c6ab}
     <button class="btn line" id="unverBtn">Attempt as unverified supporter</button>
    </div>
    <p id="spendResult" class="small"></p>
-   <p class="small">The verified household registry is anchored on-chain as a publicly auditable record:
+   <p class="small">A hash of the household registry snapshot is anchored on-chain as a publicly auditable reference; the recorded redemption receipt below is from the separate registry test:
    <a href="https://explorer.solana.com/tx/2zhVbb4SEbnT2XG5UKwrjopjNkT7xrT6acjzuKKKiTZGuZWm6nD8gdryNPi6a4LDA7uLP4LJs27B3S5q9dy4S9DY?cluster=devnet" target="_blank" rel="noopener">Registry anchor ↗</a> ·
    <a href="https://explorer.solana.com/tx/5MzfEUGd18J4oX5GiXjJEzHL5QwRcT8eQ6SWPq7wcjUHmanAv9wyw7AEjZFfP64atYsBRCy3Dm5LEw7RFBebiyTc?cluster=devnet" target="_blank" rel="noopener">Redemption receipt ↗</a></p>
   </div>
@@ -406,7 +406,7 @@ footer{margin-top:84px;background:var(--ink);color:#d8c6ab}
   <div>
    <div class="logo"><svg class="mark" viewBox="0 0 48 48" role="img" aria-label="Kinvolt logo"><defs><linearGradient id="boltFoot" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#f97316"/><stop offset="1" stop-color="#fbbf24"/></linearGradient></defs><polygon points="5,4 17,4 17,17 5,29" fill="#ffffff"/><polygon points="27,29 43,44 25,44 18,35" fill="#ffffff"/><polygon points="43,4 21,25 29,25 7,44 13,30 6,30 28,4" fill="url(#boltFoot)"/></svg>Kinvolt</div>
    <p class="foot-tag">Anyone can fund the roof. Only verified households can spend the power.</p>
-   <p>Shared solar installations for shared buildings, financed collectively and released following verification.</p>
+   <p>Shared solar installations for shared buildings, financed collectively, with payment designed to follow evidence review and representative approval.</p>
   </div>
   <div class="foot-links">
    <b>Project</b>
@@ -477,16 +477,16 @@ $('approveBtn').onclick=()=>{
  if(approvals>=3)$('approveBtn').disabled=true;
 };
 $('payBtn').onclick=()=>{
- if(paid){$('payResult').innerHTML='<span class="ok">Payment already executed.</span>';return}
+ if(paid){$('payResult').innerHTML='<span class="ok">Demonstration already complete.</span> No payment was submitted by this page; the recorded on-chain multisig payment is linked below.';return}
  if(approvals<2){$('payResult').innerHTML='<span class="bad">Payment blocked.</span> '+approvals+' of 2 required approvals recorded. A single representative cannot execute payment.';return}
- paid=true;$('payResult').innerHTML='<span class="ok">Installer payment executed.</span> Amount equal to 90% of the migration threshold (0.904897 SOL in the recorded rehearsal); the remaining reserve allocation supports the post-graduation pool.';
+ paid=true;$('payResult').innerHTML='<span class="ok">Demonstration complete.</span> Two simulated approvals met the threshold. No payment was submitted by this click; the recorded on-chain multisig payment (0.180979407 SOL in the separate multisig campaign) is linked below.';
 };
 let bal=50;
 $('redeemBtn').onclick=()=>{
  if(bal<12.5){$('spendResult').innerHTML='<span class="bad">Not enough simulated credit left.</span>';return}
  bal-=12.5;$('bal').textContent=bal+' kWh';
- $('spendResult').innerHTML='<span class="ok">Redemption recorded.</span> Household 1 used 12.5 simulated kWh; '+bal+' kWh remaining. The receipt reference is linked below.';
+ $('spendResult').innerHTML='<span class="ok">Simulation complete.</span> Household 1 used 12.5 simulated kWh in this local demonstration; '+bal+' kWh remaining. No redemption was submitted by this click; the recorded registry-test receipt is linked below.';
 };
-$('unverBtn').onclick=()=>{$('spendResult').innerHTML='<span class="bad">Redemption rejected.</span> This wallet is not registered as a verified household and is not eligible for power credits.'};
+$('unverBtn').onclick=()=>{$('spendResult').innerHTML='<span class="bad">Simulation rejected.</span> This wallet is not registered as a verified household and is not eligible for power credits.'};
 render(0);
 </script></body></html>

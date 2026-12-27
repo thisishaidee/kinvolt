@@ -100,15 +100,15 @@ footer{margin:34px 0 0;border-top:1px solid var(--line);padding:22px 0 34px;disp
  <div class="hero-copy">
   <div class="kicker">Shared solar installation</div>
   <h1>Installation verification</h1>
-  <p>The installation is checked first. Then at least two of three representatives approve before the installer is paid.</p>
+  <p>Recorded multisig demonstration. Evidence submitted, evidence reviewed, and payment authorised are separate records; the clicks on this page simulate review and approval only.</p>
  </div>
 </section>
 
 <div class="grid-main">
  <main class="card">
-  <div class="label">Evidence checklist</div>
-  <h2>Confirm the work is complete</h2>
-  <p class="small">Each item is checked against the evidence submitted for this installation. Tap an item to mark it checked.</p>
+  <div class="label">Evidence reviewed · simulated checklist</div>
+  <h2>Simulate the evidence review</h2>
+  <p class="small">Evidence submitted is not yet implemented. This checklist simulates the separate evidence-reviewed record only; tapping an item does not prove evidence exists.</p>
   <div class="checklist" id="checklist">
    <button type="button" class="check" aria-pressed="false"><span class="box"></span><span><b>Panels mounted</b><span>Panels are fixed to the roof as agreed, with no visible damage.</span></span></button>
    <button type="button" class="check" aria-pressed="false"><span class="box"></span><span><b>Inverter switched on</b><span>The inverter is running and a generation reading is visible.</span></span></button>
@@ -116,13 +116,13 @@ footer{margin:34px 0 0;border-top:1px solid var(--line);padding:22px 0 34px;disp
    <button type="button" class="check" aria-pressed="false"><span class="box"></span><span><b>Invoice matches</b><span>The installer invoice matches the agreed installation amount.</span></span></button>
   </div>
   <div class="upload">
-   <b>Upload installation evidence</b>
-   <p class="small" style="margin:6px 0 0">Photos and generation readings would be uploaded here. Evidence upload is not built yet in this demonstration.</p>
+   <b>Evidence submitted: not yet implemented</b>
+   <p class="small" style="margin:6px 0 0">Photos and generation readings would be submitted here in a production deployment. Evidence upload is not built yet in this demonstration.</p>
   </div>
 
-  <div class="label" style="margin-top:30px">Payment approval · 2 of 3 required</div>
-  <h2>Representative approval</h2>
-  <p class="small">One representative alone cannot release the payment. At least two approvals are required.</p>
+  <div class="label" style="margin-top:30px">Payment authorised · recorded multisig demonstration</div>
+  <h2>Simulate representative approval</h2>
+  <p class="small">One representative alone cannot authorise payment. At least two approvals are required. These buttons simulate approvals; they do not submit a transaction.</p>
   <div class="reps">
    <div class="rep" id="repA"><div><div class="who">Representative A</div><div class="state">Waiting</div></div><button type="button" data-rep="A">Approve</button></div>
    <div class="rep" id="repB"><div><div class="who">Representative B</div><div class="state">Waiting</div></div><button type="button" data-rep="B">Approve</button></div>
@@ -131,7 +131,7 @@ footer{margin:34px 0 0;border-top:1px solid var(--line);padding:22px 0 34px;disp
   <div class="approval-count"><span class="households-label">Approvals <span id="approvalText">0 of 3 · 2 required</span></span><span class="dots"><span class="dot" id="dot1"></span><span class="dot" id="dot2"></span><span class="dot" id="dot3"></span></span></div>
 
   <div class="btnrow">
-   <button type="button" class="btn amber" id="payBtn">Pay installer · 0.904897 SOL</button>
+   <button type="button" class="btn amber" id="payBtn">Attempt simulated payment</button>
    <button type="button" class="btn line" id="resetBtn">Reset demonstration</button>
   </div>
   <div class="msg" id="payMsg" role="status"></div>
@@ -139,17 +139,17 @@ footer{margin:34px 0 0;border-top:1px solid var(--line);padding:22px 0 34px;disp
 
  <aside class="side">
   <section class="card">
-   <div class="label">Installer payment</div>
-   <div class="paynum">0.904897 <span>SOL</span></div>
-   <p class="small">90% of the 1.00544118 SOL funding threshold, allocated to the installation at graduation. The remaining 10% establishes the post-graduation liquidity pool.</p>
+   <div class="label">Two separate recorded tests</div>
+   <div class="paynum">0.180979 <span>SOL</span></div>
+   <p class="small">Recorded multisig campaign: 90% of its separate 0.20108823 SOL threshold was paid to the installer after two-of-three approval. The larger 1.00544118 SOL funding rehearsal allocated 0.904897 SOL to the installer through a single stand-in fee-claimer wallet, not a multisig.</p>
   </section>
   <section class="card">
    <div class="label">Recorded devnet proof</div>
    <h3>What was tested</h3>
-   <p class="small">The installer payment was executed through the two-of-three approval structure. A single approval was not sufficient to execute payment.</p>
+   <p class="small">In the separate multisig campaign, the installer payment was executed on-chain through the two-of-three approval structure. A single approval was not sufficient to execute payment.</p>
    <div class="proof-links">
-    <a href="https://explorer.solana.com/tx/4GF9ghXPPM4z59nkPioiK13XTtDcet4JuAPdUViDYTm18SAhgmncir4EPrYPNuaWZUn35aU86EGrWvbTAh8uRaxM?cluster=devnet" target="_blank" rel="noopener"><span>Installer payment<small>Two-of-three approval · devnet</small></span><span>↗</span></a>
-    <a href="https://explorer.solana.com/tx/TCxUMgmppmXZzWDc6hjah8JQLPn54dgzXkVL7tBD9bDdVStqBk1nbX3q69LzsH925x2cnMwquWMb5bMKVCmggbR?cluster=devnet" target="_blank" rel="noopener"><span>Campaign graduation<small>Funding threshold reached · devnet</small></span><span>↗</span></a>
+    <a href="https://explorer.solana.com/tx/4GF9ghXPPM4z59nkPioiK13XTtDcet4JuAPdUViDYTm18SAhgmncir4EPrYPNuaWZUn35aU86EGrWvbTAh8uRaxM?cluster=devnet" target="_blank" rel="noopener"><span>Recorded multisig payment<small>0.180979407 SOL · two-of-three approval · devnet</small></span><span>↗</span></a>
+    <a href="https://explorer.solana.com/tx/TCxUMgmppmXZzWDc6hjah8JQLPn54dgzXkVL7tBD9bDdVStqBk1nbX3q69LzsH925x2cnMwquWMb5bMKVCmggbR?cluster=devnet" target="_blank" rel="noopener"><span>Multisig campaign graduation<small>0.20108823 SOL threshold · devnet</small></span><span>↗</span></a>
    </div>
   </section>
   <div class="note"><b style="color:var(--ink)">Honest limit.</b> The multi-signature structure enforces the two-of-three approval. It does not by itself verify that installation work was completed — evidence checking is a separate process step, and evidence upload is not built yet in this demonstration.</div>
@@ -184,13 +184,13 @@ payBtn.addEventListener('click',()=>{
  if(paid)return;
  if(approvals.size<2){
   msg.className='msg show blocked';
-  msg.textContent='Payment blocked. '+approvals.size+' of 2 required approvals received — one representative alone cannot release the installer payment.';
+  msg.textContent='Simulated payment blocked. '+approvals.size+' of 2 required approvals received — one representative alone cannot authorise payment. No transaction was submitted.';
   return;
  }
  paid=true;
  msg.className='msg show success';
- msg.textContent='Installer paid 0.904897 SOL — 90% of the funding threshold — after '+approvals.size+' approvals.';
- payBtn.disabled=true;payBtn.textContent='Installer paid · 0.904897 SOL';
+ msg.textContent='Demonstration complete after '+approvals.size+' simulated approvals. No payment was submitted by this click; the recorded on-chain multisig payment of 0.180979407 SOL is linked in the proof card.';
+ payBtn.disabled=true;payBtn.textContent='Demonstration complete';
  document.querySelectorAll('[data-rep]').forEach(b=>b.disabled=true);
 });
 document.getElementById('resetBtn').addEventListener('click',()=>{
@@ -199,7 +199,7 @@ document.getElementById('resetBtn').addEventListener('click',()=>{
  document.querySelectorAll('[data-rep]').forEach(b=>{b.disabled=false;b.textContent='Approve';});
  checks.forEach(c=>{c.classList.remove('on');c.setAttribute('aria-pressed','false');c.querySelector('.box').textContent='';});
  msg.className='msg';msg.textContent='';
- payBtn.disabled=false;payBtn.textContent='Pay installer · 0.904897 SOL';
+ payBtn.disabled=false;payBtn.textContent='Attempt simulated payment';
  render();
 });
 render();
