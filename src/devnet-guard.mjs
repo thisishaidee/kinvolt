@@ -10,6 +10,14 @@ export function rpcEndpointFromEnv(env = process.env) {
   return env.SOLANA_RPC_URL || DEFAULT_DEVNET_RPC
 }
 
+/** Derive the WebSocket endpoint from the configured RPC endpoint. */
+export function wsEndpointFromRpc(endpoint = rpcEndpointFromEnv()) {
+  assertDevnetEndpoint(endpoint)
+  const url = new URL(endpoint)
+  url.protocol = url.protocol === 'http:' ? 'ws:' : 'wss:'
+  return url.toString().replace(/\/$/, '')
+}
+
 export function assertDevnetEndpoint(endpoint) {
   let url
   try {

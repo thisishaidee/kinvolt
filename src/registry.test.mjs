@@ -54,3 +54,29 @@ test('verified household redeems with valid signature; unverified rejected', asy
   // failed attempts must not consume balance
   assert.equal(reg.balanceKwh(h1.address), 37.5)
 })
+
+import fs from 'node:fs'
+import os from 'node:os'
+import path from 'node:path'
+
+test('file-backed registry survives restart: balance + nonce replay protection', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'kinvolt-registry-'))
+  const statePath = path.join(dir, 'nested', 'registry-state.json')
+  const h1 = await generateKeyPairSigner()
+  const reg = new HouseholdRegistry('compound-001-devnet', { statePath })
+  reg.addHousehold(h1.address, 'Household 1', 50)
+  const sig = await signRedeem(h1, reg.campaignId, 12.5, 'persist-n1')
+  assert.equal(reg.redeem({ wallet: h1.address, kwh: 12.5, nonce: 'persist-n1', signature: sig }).ok, true)
+  assert.equal(fs.existsSync(statePath), true)
+  assert.equal(fs.readdirSync(path.dirname(statePath)).some((f) => f.includes('.tmp-')), false)
+
+  // simulated restart: new instance loads persisted state
+  const reg2 = new HouseholdRegistry('compound-001-devnet', { statePath })
+  assert.equal(reg2.balanceKwh(h1.address), 37.5)
+  const replay = reg2.redeem({ wallet: h1.address, kwh: 12.5, nonce: 'persist-n1', signature: sig })
+  assert.equal(replay.ok, false)
+  assert.match(replay.reason, /replay/)
+  assert.equal(reg2.balanceKwh(h1.address), 37.5)
+  assert.throws(() => new HouseholdRegistry('other-campaign', { statePath }), /campaign mismatch/)
+  fs.rmSync(dir, { recursive: true, force: true })
+})
