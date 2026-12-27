@@ -16,8 +16,10 @@ import {
   MigrationOption, MigrationFeeOption, ActivationType, NATIVE_MINT, getCurrentPoint,
 } from '@meteora-ag/dynamic-bonding-curve-sdk'
 
-const RPC = 'https://api.devnet.solana.com'
+import { assertDevnetEndpoint, assertDevnetRpc, rpcEndpointFromEnv } from './devnet-guard.mjs'
+const RPC = assertDevnetEndpoint(rpcEndpointFromEnv())
 const rpc = createSolanaRpc(RPC)
+await assertDevnetRpc(rpc, RPC)
 const rpcSubscriptions = createSolanaRpcSubscriptions('wss://api.devnet.solana.com')
 const sendAndConfirm = sendAndConfirmTransactionFactory({ rpc, rpcSubscriptions })
 const client = new DynamicBondingCurveClient(rpc)

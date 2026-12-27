@@ -20,8 +20,11 @@ import {
 } from '@meteora-ag/dynamic-bonding-curve-sdk'
 import { CpAmm } from '@meteora-ag/cp-amm-sdk'
 import { HouseholdRegistry, signRedeem } from './registry.mjs'
+import { assertDevnetEndpoint, assertDevnetRpc, rpcEndpointFromEnv } from './devnet-guard.mjs'
 
-const rpc = createSolanaRpc('https://api.devnet.solana.com')
+const RPC = assertDevnetEndpoint(rpcEndpointFromEnv())
+const rpc = createSolanaRpc(RPC)
+await assertDevnetRpc(rpc, RPC)
 const rpcSubscriptions = createSolanaRpcSubscriptions('wss://api.devnet.solana.com')
 const sendAndConfirm = sendAndConfirmTransactionFactory({ rpc, rpcSubscriptions })
 const client = new DynamicBondingCurveClient(rpc)

@@ -1,7 +1,14 @@
 import fs from 'node:fs'
 import { createSolanaRpc, createSolanaRpcSubscriptions, sendAndConfirmTransactionFactory, createTransactionMessage, pipe, setTransactionMessageFeePayerSigner, setTransactionMessageLifetimeUsingBlockhash, appendTransactionMessageInstructions, signTransactionMessageWithSigners, assertIsTransactionWithBlockhashLifetime, createKeyPairSignerFromPrivateKeyBytes, getSignatureFromTransaction } from '@solana/kit'
 import { getTransferSolInstruction } from '@solana-program/system'
-const rpc = createSolanaRpc('https://api.devnet.solana.com')
+import { assertDevnetEndpoint, assertDevnetRpc, rpcEndpointFromEnv } from './devnet-guard.mjs'
+if (!process.argv.includes('--confirm')) {
+  console.error('Refusing to run: recover.mjs consolidates devnet wallet balances to the creator wallet. Re-run with --confirm to proceed: node src/recover.mjs --confirm')
+  process.exit(2)
+}
+const RPC = assertDevnetEndpoint(rpcEndpointFromEnv())
+const rpc = createSolanaRpc(RPC)
+await assertDevnetRpc(rpc, RPC)
 const sendAndConfirm = sendAndConfirmTransactionFactory({ rpc, rpcSubscriptions: createSolanaRpcSubscriptions('wss://api.devnet.solana.com') })
 const seeds = JSON.parse(fs.readFileSync(new URL('../wallets.json', import.meta.url), 'utf8'))
 const W = {}

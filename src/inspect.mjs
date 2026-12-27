@@ -1,6 +1,9 @@
 import { createSolanaRpc, address } from '@solana/kit'
 import { DynamicBondingCurveClient, deriveDammV2PoolAddress, NATIVE_MINT, DAMM_V2_MIGRATION_FEE_ADDRESS } from '@meteora-ag/dynamic-bonding-curve-sdk'
-const rpc = createSolanaRpc('https://api.devnet.solana.com')
+import { assertDevnetEndpoint, assertDevnetRpc, rpcEndpointFromEnv } from './devnet-guard.mjs'
+const RPC = assertDevnetEndpoint(rpcEndpointFromEnv())
+const rpc = createSolanaRpc(RPC)
+await assertDevnetRpc(rpc, RPC)
 const client = new DynamicBondingCurveClient(rpc)
 const cfg = await client.state.getPoolConfig(address('FztktP3mYrrvNkmX72gjgRDD6LGQR8xGorrCXBShD1CH'))
 console.log('config migrationFee', cfg.migrationFee, 'feeClaimer', cfg.feeClaimer, 'threshold', cfg.migrationQuoteThreshold?.toString(), 'sqrtStartPrice', cfg.sqrtStartPrice?.toString(), 'curve', JSON.stringify(cfg.curve,(k,v)=>typeof v==='bigint'?v.toString():v))

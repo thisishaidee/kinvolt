@@ -56,6 +56,9 @@ export class HouseholdRegistry {
   }
 
   addHousehold(wallet, label, creditKwh) {
+    if (!wallet || typeof wallet !== 'string') throw new Error('wallet must be a non-empty string')
+    if (!label || typeof label !== 'string') throw new Error('label must be a non-empty string')
+    if (!Number.isFinite(creditKwh) || creditKwh < 0) throw new Error('creditKwh must be a finite number >= 0')
     if (this.households.has(wallet)) throw new Error(`household already registered: ${wallet}`)
     this.households.set(wallet, { label, creditKwh, redeemedKwh: 0 })
     return this
@@ -79,7 +82,8 @@ export class HouseholdRegistry {
       return { ok: false, reason }
     }
     if (!this.isVerified(wallet)) return reject('wallet is not a verified household')
-    if (!(kwh > 0)) return reject('kwh must be positive')
+    if (!Number.isFinite(kwh) || !(kwh > 0)) return reject('kwh must be a finite positive number')
+    if (nonce === undefined || nonce === null || String(nonce).length === 0) return reject('nonce is required')
     const nonceKey = `${wallet}:${nonce}`
     if (this.usedNonces.has(nonceKey)) return reject('nonce already used (replay)')
     const msg = redeemMessage(this.campaignId, wallet, kwh, nonce)

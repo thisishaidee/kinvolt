@@ -40,4 +40,17 @@ test('verified household redeems with valid signature; unverified rejected', asy
 
   assert.equal(reg.balanceKwh(h1.address), 37.5)
   assert.equal(reg.balanceKwh(stranger.address), null)
+
+  // invalid inputs are rejected/thrown, never silently accepted
+  assert.throws(() => reg.addHousehold(h1.address, 'Duplicate', 10), /already registered/)
+  assert.throws(() => reg.addHousehold(stranger.address, 'Bad credit', -1), /creditKwh/)
+  assert.throws(() => reg.addHousehold('', 'No wallet', 10), /wallet/)
+  const nan = reg.redeem({ wallet: h1.address, kwh: Number.NaN, nonce: 'n5', signature: sig })
+  assert.equal(nan.ok, false)
+  assert.match(nan.reason, /finite positive/)
+  const noNonce = reg.redeem({ wallet: h1.address, kwh: 1, nonce: '', signature: sig })
+  assert.equal(noNonce.ok, false)
+  assert.match(noNonce.reason, /nonce is required/)
+  // failed attempts must not consume balance
+  assert.equal(reg.balanceKwh(h1.address), 37.5)
 })
