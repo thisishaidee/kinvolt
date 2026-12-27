@@ -1,0 +1,102 @@
+{
+  "campaign": "Compound 001",
+  "cluster": "solana-devnet",
+  "note": "Evidence trail across SEPARATE recorded tests, not one continuous campaign. Simulated parts labelled.",
+  "tests": [
+    {
+      "id": "funding-rehearsal",
+      "label": "Test 01 \u2014 Funding rehearsal (separate campaign)",
+      "thresholdSol": 1.00544118,
+      "curve": "+1%",
+      "migrationFeePercent": 90,
+      "config": "Gqneu7XTLna3FJ7pFoRb3MFJXGpzVpAEedxTFGcpRNgL",
+      "dbcPool": "FBqLHBZG2HAU8p9h1fRGiJMA3VExT4GgNiMF8f7gbnT5",
+      "mint": "8br8F82YP2S56RvCsvLgJP8VWD2Jab2vkA7FM51KGiJi",
+      "dammV2Pool": "HBr43RtBjFD95sEqtm44b7WX1dRDaemxAyscn7SVL4ZZ",
+      "accounting": {
+        "grossContributionsSol": 1.053307844,
+        "sellBackProceedsSol": 0.04512031,
+        "tradingFeesSol": 0.002746354,
+        "reserveSol": 1.00544118
+      },
+      "events": [
+        {
+          "event": "DBC config created",
+          "tx": "https://explorer.solana.com/tx/5kqmHyH24XepAxadyBiMAKAQ4ZLavNzNYdM6CnypP5ccRRBLU3Kqq8V5BgALYtCYzN5owfg7GkWDBVX7b7eR4B9w?cluster=devnet"
+        },
+        {
+          "event": "DBC pool created",
+          "tx": "https://explorer.solana.com/tx/4yumFdBkHLT3PvxoBACwBzQmHr4RfA5SiEuq3U46sv8HCgKE5bXn9xVhccm8C3fKxvySuPxXeQUbo1ExNJDhLKWq?cluster=devnet"
+        },
+        {
+          "event": "10 households + 2 supporters contributed; Household 1 partial sell-back",
+          "tx": "https://explorer.solana.com/tx/5tyTxTwtKRo8wJ63g6DP7ckSSpCWtiXFwcSmEPcEzydbvQDU4opFbhfc3Pk7UtHyvZv4cNCbviN8fiNCemuSjycY?cluster=devnet"
+        },
+        {
+          "event": "Migration-fee withdrawal before graduation rejected (expected)",
+          "tx": null
+        },
+        {
+          "event": "Graduation to DAMM v2",
+          "tx": "https://explorer.solana.com/tx/3xswmk5Rv5fPHcZyaxSsZw2puAqcsAXrg28vuqRtsJLzhXJQuthNvjhrZ1psUr8JvTGzK3urFeWKiEYJAypBrDvj?cluster=devnet"
+        },
+        {
+          "event": "Migration fee withdrawn via single stand-in fee-claimer (NOT multisig)",
+          "tx": "https://explorer.solana.com/tx/5AEtR3kUiwvuUiuMXCccBRsLuk8vQXu9QKkGhCQ4ggcWCPoVcHHSTMbNC9H3TnV2Z9EhCUmXq2bge9sWWg2eWkZ9?cluster=devnet",
+          "amountSol": 0.904897062
+        },
+        {
+          "event": "Installer paid via stand-in wallet",
+          "tx": "https://explorer.solana.com/tx/39GXpG9W59VHC1G9dgcyJmvEHidjQfrV1yaefixqxNRVtWAi3pGjctiiZ9cpDWsvrKwTtzvNQscM4ko7zU9EdhyC?cluster=devnet",
+          "amountSol": 0.904897062
+        }
+      ]
+    },
+    {
+      "id": "multisig-campaign",
+      "label": "Test 02 \u2014 Multisig campaign (separate campaign)",
+      "thresholdSol": 0.20108823,
+      "config": "GUCH6NcaedAKN6pLwrqFHkWWFfJiCiPGUNFsxavacWus",
+      "dbcPool": "GPbrmBAMV3azo6AT8v1GrFDBQCJYt8afgfKcKh5CAsjJ",
+      "mint": "Bd61XiYGaYkJ12DCLByq3aEdaC23JRR1mhWfCZZj7grx",
+      "multisigPda": "3NJjF9guzs4MS89pjoFGUAPBj3ZZ51USbdruyi1cAcp7",
+      "vaultPda": "4hEeqw2zG2ZpFzhpL3uH3vtjCzGvkXnR4ZETAU3FqhSR",
+      "threshold": "2-of-3",
+      "events": [
+        {
+          "event": "Graduation to DAMM v2",
+          "tx": "https://explorer.solana.com/tx/TCxUMgmppmXZzWDc6hjah8JQLPn54dgzXkVL7tBD9bDdVStqBk1nbX3q69LzsH925x2cnMwquWMb5bMKVCmggbR?cluster=devnet"
+        },
+        {
+          "event": "Execute with 1 approval rejected (expected, Invalid proposal status)",
+          "tx": null
+        },
+        {
+          "event": "Squads 2-of-3 execution: migration-fee withdrawal + installer payment atomically",
+          "tx": "https://explorer.solana.com/tx/4GF9ghXPPM4z59nkPioiK13XTtDcet4JuAPdUViDYTm18SAhgmncir4EPrYPNuaWZUn35aU86EGrWvbTAh8uRaxM?cluster=devnet",
+          "amountSol": 0.180979407
+        }
+      ]
+    },
+    {
+      "id": "registry",
+      "label": "Test 03 \u2014 Household registry (off-chain module, anchored snapshot)",
+      "simulatedCredits": true,
+      "events": [
+        {
+          "event": "Registry snapshot SHA-256 anchored via Memo",
+          "tx": "https://explorer.solana.com/tx/2zhVbb4SEbnT2XG5UKwrjopjNkT7xrT6acjzuKKKiTZGuZWm6nD8gdryNPi6a4LDA7uLP4LJs27B3S5q9dy4S9DY?cluster=devnet"
+        },
+        {
+          "event": "Redemption receipt Memo co-signed by Household 1 (simulated 12.5 kWh)",
+          "tx": "https://explorer.solana.com/tx/5MzfEUGd18J4oX5GiXjJEzHL5QwRcT8eQ6SWPq7wcjUHmanAv9wyw7AEjZFfP64atYsBRCy3Dm5LEw7RFBebiyTc?cluster=devnet"
+        },
+        {
+          "event": "Evidence submission/review, website approval clicks, kWh balances",
+          "tx": null,
+          "simulated": true
+        }
+      ]
+    }
+  ]
+}

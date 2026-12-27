@@ -37,13 +37,23 @@ by itself verify that installation work was completed.
 
 An earlier scaled-down spike is documented in `RESULTS.md`.
 
+## Campaign record
+
+`campaign-record.json` links every recorded proof (funding rehearsal,
+multisig campaign, registry anchor/receipt) with separate-test labels;
+the website Campaign record section renders the same trail. The registry
+module optionally persists state to a JSON file (atomic write) so balances
+and nonce replay protection survive restarts; authoritative on-chain
+enforcement remains future work. CI runs unit tests only
+(`.github/workflows/test.yml`); transaction scripts never run in CI.
+
 ## Interface
 
 `app/index.html` is the canonical demonstration page (landing page plus
 three screens: collective funding, installation verification, household
 power allocation). `app/screen1-mockup.html`,
 `app/screen2-mockup.html` and `app/screen3-mockup.html` are the
-individual screen mockups. Superseded duplicates are kept in `archive/`.
+individual screen mockups. Superseded duplicates are kept in `archive/` (mockup.html, logo-options.html); the three screen mockups remain in `app/` as current samples.
 
 Interactions on the website simulate or replay recorded figures; they do
 not submit transactions. Recorded on-chain transactions are linked from
@@ -59,7 +69,7 @@ embedded in the HTML for single-file preview.
 
 ```bash
 npm install
-npm test                          # registry unit tests
+npm test                          # unit tests (registry, devnet guard, accounting)
 node src/spike.mjs                # scaled spike (funded devnet wallets needed)
 RESUME=1 node src/spike.mjs       # resume spike from graduation
 node src/rehearsal.mjs            # full-size rehearsal (~2 SOL devnet on creator)
