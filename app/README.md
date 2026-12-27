@@ -4,7 +4,7 @@ Canonical page: `index.html` (landing page plus three screens), no build
 step. Individual screen mockups: `screen1-mockup.html` (collective
 funding), `screen2-mockup.html` (installation verification),
 `screen3-mockup.html` (household power allocation). Superseded
-duplicates are in `../archive/`.
+duplicates are in `../archive/`; screen mockups in this folder are current samples.
 
 Open `index.html` directly, or serve the folder:
 `python3 -m http.server 8734` then http://localhost:8734/

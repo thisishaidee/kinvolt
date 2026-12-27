@@ -126,6 +126,19 @@ input[type=checkbox]{width:19px;height:19px;accent-color:var(--deep);flex:none}
 .btnrow{display:flex;gap:11px;flex-wrap:wrap;margin:16px 0 4px}
 .btnrow .btn{flex:1 1 220px;justify-content:center}
 
+
+/* campaign record timeline */
+.timeline{margin:44px 0 8px;background:#fff;border:1px solid var(--hairline);border-radius:var(--radius);box-shadow:var(--shadow);padding:34px 36px}
+.tl-test{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;color:var(--deep);margin:26px 0 6px}
+.tl-test:first-child{margin-top:0}
+.tl-item{display:grid;grid-template-columns:18px 1fr;gap:14px;padding:13px 0;border-bottom:1px dashed var(--line)}
+.tl-item:last-child{border-bottom:none}
+.tl-dot{width:9px;height:9px;border-radius:50%;background:var(--amber);margin-top:8px;box-shadow:0 0 0 4px var(--cream)}
+.tl-item p{margin:0 0 3px;font-size:15px;color:var(--body)}
+.tl-item a{font-size:13.5px}
+.tl-sim{font-size:13.5px;color:var(--mut)}
+@media(max-width:900px){.timeline{padding:26px 24px}}
+
 /* limits */
 .limits-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:44px 0 8px}
 .lcard{border:1px solid var(--hairline);border-radius:var(--radius);padding:32px 30px;background:#fff;box-shadow:var(--shadow)}
@@ -284,6 +297,15 @@ footer{margin-top:84px;background:var(--ink);color:#d8c6ab}
    <a href="https://explorer.solana.com/tx/2zhVbb4SEbnT2XG5UKwrjopjNkT7xrT6acjzuKKKiTZGuZWm6nD8gdryNPi6a4LDA7uLP4LJs27B3S5q9dy4S9DY?cluster=devnet" target="_blank" rel="noopener">Registry anchor ↗</a></div>
  </div>
  <p class="small" style="margin-top:18px">Solana devnet demonstration. Transactions are recorded on devnet; power credits are simulated and no real funds are involved.</p>
+</div></section>
+
+
+<!-- ================= CAMPAIGN RECORD ================= -->
+<section class="block" id="record"><div class="wrap">
+ <div class="label">Campaign record</div>
+ <h2 class="title">Compound 001 evidence trail, <span class="grey">test by test</span></h2>
+ <p class="lede">One readable record linking every recorded proof. These were separate tests, not one continuous campaign, and simulated parts are labelled as simulated. Full machine-readable record: campaign-record.json in the repository.</p>
+ <div class="timeline"><div class="tl-test">Test 01 — Funding rehearsal (separate campaign)</div><div class="tl-item"><div class="tl-dot"></div><div><p>DBC config created</p><a href="https://explorer.solana.com/tx/5kqmHyH24XepAxadyBiMAKAQ4ZLavNzNYdM6CnypP5ccRRBLU3Kqq8V5BgALYtCYzN5owfg7GkWDBVX7b7eR4B9w?cluster=devnet" target="_blank" rel="noopener">Transaction ↗</a></div></div><div class="tl-item"><div class="tl-dot"></div><div><p>DBC pool created</p><a href="https://explorer.solana.com/tx/4yumFdBkHLT3PvxoBACwBzQmHr4RfA5SiEuq3U46sv8HCgKE5bXn9xVhccm8C3fKxvySuPxXeQUbo1ExNJDhLKWq?cluster=devnet" target="_blank" rel="noopener">Transaction ↗</a></div></div><div class="tl-item"><div class="tl-dot"></div><div><p>10 households + 2 supporters contributed; Household 1 partial sell-back</p><a href="https://explorer.solana.com/tx/5tyTxTwtKRo8wJ63g6DP7ckSSpCWtiXFwcSmEPcEzydbvQDU4opFbhfc3Pk7UtHyvZv4cNCbviN8fiNCemuSjycY?cluster=devnet" target="_blank" rel="noopener">Transaction ↗</a></div></div><div class="tl-item"><div class="tl-dot"></div><div><p>Migration-fee withdrawal before graduation rejected (expected)</p><span class="tl-sim">No transaction — recorded rejection</span></div></div><div class="tl-item"><div class="tl-dot"></div><div><p>Graduation to DAMM v2</p><a href="https://explorer.solana.com/tx/3xswmk5Rv5fPHcZyaxSsZw2puAqcsAXrg28vuqRtsJLzhXJQuthNvjhrZ1psUr8JvTGzK3urFeWKiEYJAypBrDvj?cluster=devnet" target="_blank" rel="noopener">Transaction ↗</a></div></div><div class="tl-item"><div class="tl-dot"></div><div><p>Migration fee withdrawn via single stand-in fee-claimer (NOT multisig) · 0.904897062 SOL</p><a href="https://explorer.solana.com/tx/5AEtR3kUiwvuUiuMXCccBRsLuk8vQXu9QKkGhCQ4ggcWCPoVcHHSTMbNC9H3TnV2Z9EhCUmXq2bge9sWWg2eWkZ9?cluster=devnet" target="_blank" rel="noopener">Transaction ↗</a></div></div><div class="tl-item"><div class="tl-dot"></div><div><p>Installer paid via stand-in wallet · 0.904897062 SOL</p><a href="https://explorer.solana.com/tx/39GXpG9W59VHC1G9dgcyJmvEHidjQfrV1yaefixqxNRVtWAi3pGjctiiZ9cpDWsvrKwTtzvNQscM4ko7zU9EdhyC?cluster=devnet" target="_blank" rel="noopener">Transaction ↗</a></div></div><div class="tl-test">Test 02 — Multisig campaign (separate campaign)</div><div class="tl-item"><div class="tl-dot"></div><div><p>Graduation to DAMM v2</p><a href="https://explorer.solana.com/tx/TCxUMgmppmXZzWDc6hjah8JQLPn54dgzXkVL7tBD9bDdVStqBk1nbX3q69LzsH925x2cnMwquWMb5bMKVCmggbR?cluster=devnet" target="_blank" rel="noopener">Transaction ↗</a></div></div><div class="tl-item"><div class="tl-dot"></div><div><p>Execute with 1 approval rejected (expected, Invalid proposal status)</p><span class="tl-sim">No transaction — recorded rejection</span></div></div><div class="tl-item"><div class="tl-dot"></div><div><p>Squads 2-of-3 execution: migration-fee withdrawal + installer payment atomically · 0.180979407 SOL</p><a href="https://explorer.solana.com/tx/4GF9ghXPPM4z59nkPioiK13XTtDcet4JuAPdUViDYTm18SAhgmncir4EPrYPNuaWZUn35aU86EGrWvbTAh8uRaxM?cluster=devnet" target="_blank" rel="noopener">Transaction ↗</a></div></div><div class="tl-test">Test 03 — Household registry (off-chain module, anchored snapshot)</div><div class="tl-item"><div class="tl-dot"></div><div><p>Registry snapshot SHA-256 anchored via Memo</p><a href="https://explorer.solana.com/tx/2zhVbb4SEbnT2XG5UKwrjopjNkT7xrT6acjzuKKKiTZGuZWm6nD8gdryNPi6a4LDA7uLP4LJs27B3S5q9dy4S9DY?cluster=devnet" target="_blank" rel="noopener">Transaction ↗</a></div></div><div class="tl-item"><div class="tl-dot"></div><div><p>Redemption receipt Memo co-signed by Household 1 (simulated 12.5 kWh)</p><a href="https://explorer.solana.com/tx/5MzfEUGd18J4oX5GiXjJEzHL5QwRcT8eQ6SWPq7wcjUHmanAv9wyw7AEjZFfP64atYsBRCy3Dm5LEw7RFBebiyTc?cluster=devnet" target="_blank" rel="noopener">Transaction ↗</a></div></div><div class="tl-item"><div class="tl-dot"></div><div><p>Evidence submission/review, website approval clicks, kWh balances</p><span class="tl-sim">No transaction — simulated</span></div></div></div>
 </div></section>
 
 <!-- ================= DEMO ================= -->
