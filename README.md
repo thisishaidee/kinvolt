@@ -23,6 +23,13 @@ These were **separate campaigns**, not one continuous end-to-end run:
    that threshold) was paid to the installer through a real Squads
    two-of-three multisig. Execution with one approval was proven to fail.
 
+The multisig members in that campaign were **demo wallets controlled by
+one operator**, not three independently controlled household
+representatives. The creator also supplied the majority of that smaller
+campaign's raise through the final top-up to the threshold. The Squads
+threshold was genuinely enforced, but signer independence and compound
+governance legitimacy were not demonstrated.
+
 The household registry (`src/registry.mjs`) is an off-chain module:
 signature checks, single-use nonces and simulated balances are enforced
 in that module, not by an on-chain program. A hash of a registry snapshot
@@ -36,6 +43,21 @@ multi-signature structure enforces the approval threshold; it does not
 by itself verify that installation work was completed.
 
 An earlier scaled-down spike is documented in `RESULTS.md`.
+
+## Household credit allocation
+
+Power credits are allocated by verified-household eligibility, not by
+contribution size. Each verified household receives an equal base
+allocation from the available kWh pool for the allocation period
+(`src/allocation.mjs`): in the demonstration, a simulated 500 kWh pool
+divided among ten verified households gives 50 kWh each. Contributing
+more does not buy more credits.
+
+External supporters receive the campaign token distributed through the
+funding campaign and a public contribution record. They do **not**
+receive electricity rights or household power credits for contributing.
+A supporter who is also a verified household is eligible because of that
+separate household status, not because of the size of their contribution.
 
 ## Campaign record
 
@@ -69,11 +91,12 @@ embedded in the HTML for single-file preview.
 
 ```bash
 npm install
-npm test                          # unit tests (registry, devnet guard, accounting)
+npm test                          # unit tests (registry, devnet guard, accounting, allocation)
 node src/spike.mjs                # scaled spike (funded devnet wallets needed)
 RESUME=1 node src/spike.mjs       # resume spike from graduation
 node src/rehearsal.mjs            # full-size rehearsal (~2 SOL devnet on creator)
-node src/multisig.mjs             # multisig campaign (resumable)
+node src/multisig.mjs             # multisig campaign (refuses to overwrite a completed state3.json)
+node src/multisig.mjs --force-new-run  # deliberate new run; writes timestamped state
 node src/inspect.mjs              # read-only config/pool inspection
 node src/recover.mjs --confirm    # consolidate devnet balances to creator
 ```
@@ -89,6 +112,10 @@ node src/recover.mjs --confirm    # consolidate devnet balances to creator
   committed or printed to logs.
 - `recover.mjs` moves balances and therefore requires an explicit
   `--confirm` flag.
+- Campaign pool creation uses `token-metadata.json` as token metadata.
+  Scripts read its URI from `TOKEN_METADATA_URI`, defaulting to the raw
+  GitHub URL for that file. The metadata image is a placeholder and must
+  be replaced with the final hosted logo before production use.
 - Public devnet RPC airdrop is closed (HTTP 410); fund wallets via
   https://faucet.solana.com or https://0tx.io/drip.
 

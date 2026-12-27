@@ -4,7 +4,7 @@
   "description": "Kinvolt devnet demonstration: Meteora DBC funding, Squads multisig approval, household registry simulation. Devnet only; no real funds.",
   "main": "index.js",
   "scripts": {
-    "test": "node --test src/registry.test.mjs src/devnet-guard.test.mjs src/accounting.test.mjs"
+    "test": "node --test src/registry.test.mjs src/devnet-guard.test.mjs src/accounting.test.mjs src/allocation.test.mjs"
   },
   "keywords": [],
   "author": "",
