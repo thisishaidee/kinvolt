@@ -22,6 +22,7 @@ import { CpAmm } from '@meteora-ag/cp-amm-sdk'
 import { HouseholdRegistry, signRedeem } from './registry.mjs'
 import { assertDevnetEndpoint, assertDevnetRpc, rpcEndpointFromEnv, wsEndpointFromRpc } from './devnet-guard.mjs'
 import { TOKEN_METADATA_URI } from './token-metadata.mjs'
+import { installerAllocationLamports } from './accounting.mjs'
 
 const RPC = assertDevnetEndpoint(rpcEndpointFromEnv())
 const rpc = createSolanaRpc(RPC)
@@ -218,8 +219,8 @@ try {
   const { instructions } = await client.partner.partnerWithdrawMigrationFee({ pool: poolAddress, sender: W.feeClaimer })
   const sig = await send(instructions, W.feeClaimer)
   const fcAfter = await balance(W.feeClaimer.address)
-  record('withdraw-migration-fee', { tx: explorer(sig), receivedNetSol: sol(fcAfter - fcBefore), expectedGrossSol: sol(threshold * 90n / 100n) })
-  const installerAmt = threshold * 90n / 100n
+  record('withdraw-migration-fee', { tx: explorer(sig), receivedNetSol: sol(fcAfter - fcBefore), expectedGrossSol: sol(installerAllocationLamports(threshold)) })
+  const installerAmt = installerAllocationLamports(threshold)
   const paySig = await send([getTransferSolInstruction({ source: W.feeClaimer, destination: W.installer.address, amount: installerAmt })], W.feeClaimer)
   record('pay-installer', { amountSol: sol(installerAmt), installerBalanceBeforeSol: sol(instBefore), installerBalanceAfterSol: sol(await balance(W.installer.address)), tx: explorer(paySig) })
 } catch (e) { record('withdraw-migration-fee', { result: 'FAILED', error: String(e.message || e).slice(0, 600) }) }

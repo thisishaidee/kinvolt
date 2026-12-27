@@ -2,6 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import {
   installerAllocation,
+  installerAllocationLamports,
   poolRemainder,
   reconcile,
   reconcileCampaign,
@@ -34,4 +35,16 @@ test('accounting helpers reject invalid inputs', () => {
   assert.throws(() => reconcile(-1, 0, 0), /gross/)
   assert.throws(() => installerAllocation(1, 101), /migrationFeePercentage/)
   assert.throws(() => poolRemainder(Number.NaN), /threshold/)
+})
+
+test('installer allocation in lamports is bigint-safe', () => {
+  assert.equal(installerAllocationLamports(1_005_441_180n), 904_897_062n)
+  assert.equal(installerAllocationLamports(201_088_230n), 180_979_407n)
+  assert.equal(installerAllocationLamports(101n), 90n) // truncates
+  assert.equal(installerAllocationLamports(100n, 100), 100n)
+  assert.equal(installerAllocationLamports(100n, 0n), 0n)
+  assert.throws(() => installerAllocationLamports(100), /thresholdLamports/)
+  assert.throws(() => installerAllocationLamports(-1n), /thresholdLamports/)
+  assert.throws(() => installerAllocationLamports(100n, 90.5), /pct/)
+  assert.throws(() => installerAllocationLamports(100n, 101), /pct/)
 })

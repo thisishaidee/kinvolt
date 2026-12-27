@@ -60,3 +60,22 @@ export function poolRemainder(
   const remainderBeforeProtocolFee = threshold * (1 - migrationFeePercentage / 100)
   return remainderBeforeProtocolFee * (1 - protocolLiquidityFeePercentage / 100)
 }
+
+/**
+ * BigInt-safe installer allocation in lamports.
+ * pct must be an integer percentage (number or bigint), 0-100.
+ * Integer division truncates toward zero, matching on-chain lamport math.
+ */
+export function installerAllocationLamports(thresholdLamports, pct = 90) {
+  if (typeof thresholdLamports !== 'bigint' || thresholdLamports < 0n) {
+    throw new TypeError('thresholdLamports must be a non-negative bigint')
+  }
+  let pctBig
+  if (typeof pct === 'bigint') pctBig = pct
+  else if (typeof pct === 'number' && Number.isInteger(pct)) pctBig = BigInt(pct)
+  else throw new TypeError('pct must be an integer percentage between 0 and 100')
+  if (pctBig < 0n || pctBig > 100n) {
+    throw new TypeError('pct must be an integer percentage between 0 and 100')
+  }
+  return thresholdLamports * pctBig / 100n
+}

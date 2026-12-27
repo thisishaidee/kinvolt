@@ -22,6 +22,8 @@ import { HouseholdRegistry, signRedeem } from './registry.mjs'
 import { allocateHouseholdCredits } from './allocation.mjs'
 import { assertDevnetEndpoint, assertDevnetRpc, rpcEndpointFromEnv, wsEndpointFromRpc } from './devnet-guard.mjs'
 import { TOKEN_METADATA_URI } from './token-metadata.mjs'
+import { installerAllocationLamports } from './accounting.mjs'
+import { priorExecutionTxFor } from './multisig-state.mjs'
 
 // Refuse to overwrite the completed recorded run. A deliberate new run must
 // pass --force-new-run and writes a timestamped state file instead.
@@ -40,9 +42,6 @@ if (priorRunCompleted && !forceNewRun) {
 const STATE_FILE = priorRunCompleted
   ? new URL(`../state3-${new Date().toISOString().replace(/[:.]/g, '-')}.json`, import.meta.url)
   : COMPLETED_STATE_FILE
-const priorExecutionTx = priorState?.steps?.find(
-  (step) => step.step === 'vault-transaction-execute' && typeof step.tx === 'string' && step.tx.includes('/tx/'),
-)?.tx ?? null
 
 const RPC = assertDevnetEndpoint(rpcEndpointFromEnv())
 const connection = new Connection(RPC, 'confirmed')
@@ -219,7 +218,7 @@ ps = await poolReserve()
 record('post-migration', { isMigrated: ps.isMigrated, quoteReserveSol: sol(ps.quoteReserve) })
 
 // ---------- 3. Withdraw migration fee THROUGH multisig + pay installer ----------
-const installerAmt = threshold * 90n / 100n
+const installerAmt = installerAllocationLamports(threshold)
 const vaultBefore = await balance(vaultPda.toBase58())
 const installerBefore = await balance(kit.installer.address)
 record('pre-withdraw-balances', { vaultSol: sol(vaultBefore), installerSol: sol(installerBefore), expectedInstallerSol: sol(installerAmt) })
@@ -284,8 +283,10 @@ async function alreadyApproved(memberAddr) {
 }
 const propState = await multisig.accounts.Proposal.fromAccountAddress(connection, proposalPda).catch(() => null)
 const alreadyExecuted = propState && propState.status.__kind === 'Executed'
+const priorExecutionTx = priorExecutionTxFor(priorState, transactionIndex, proposalPda.toBase58())
 if (alreadyExecuted) {
   record('vault-transaction-execute', {
+    transactionIndex: transactionIndex.toString(), proposalPda: proposalPda.toBase58(),
     result: 'EXECUTED in prior run',
     ...(priorExecutionTx ? { tx: priorExecutionTx } : {}),
     installerBeforeSol: sol(installerBefore), installerAfterSol: sol(await balance(kit.installer.address)),
@@ -317,6 +318,7 @@ if (alreadyExecuted) {
     connection, feePayer: web3.creator, multisigPda, transactionIndex, member: web3.creator.publicKey,
   }))
   record('vault-transaction-execute', {
+    transactionIndex: transactionIndex.toString(), proposalPda: proposalPda.toBase58(),
     tx: explorer(execSig), vaultBeforeSol: sol(vaultBefore), vaultAfterSol: sol(await balance(vaultPda.toBase58())),
     installerBeforeSol: sol(installerBefore), installerAfterSol: sol(await balance(kit.installer.address)),
     installerReceivedSol: sol((await balance(kit.installer.address)) - installerBefore),

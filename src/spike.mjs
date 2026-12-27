@@ -18,6 +18,7 @@ import {
 
 import { assertDevnetEndpoint, assertDevnetRpc, rpcEndpointFromEnv, wsEndpointFromRpc } from './devnet-guard.mjs'
 import { TOKEN_METADATA_URI } from './token-metadata.mjs'
+import { installerAllocationLamports } from './accounting.mjs'
 const RPC = assertDevnetEndpoint(rpcEndpointFromEnv())
 const rpc = createSolanaRpc(RPC)
 await assertDevnetRpc(rpc, RPC)
@@ -195,7 +196,7 @@ try {
   const sig = await send(instructions, W.feeClaimer)
   const fcAfter = await balance(W.feeClaimer.address)
   record('withdraw-migration-fee', { tx: explorer(sig), feeClaimerBeforeSol: Number(fcBefore) / 1e9, feeClaimerAfterSol: Number(fcAfter) / 1e9, receivedSol: Number(fcAfter - fcBefore) / 1e9 })
-  const installerAmt = threshold * 90n / 100n
+  const installerAmt = installerAllocationLamports(threshold)
   const paySig = await send([getTransferSolInstruction({ source: W.feeClaimer, destination: W.installer.address, amount: installerAmt })], W.feeClaimer)
   record('pay-installer', { amountSol: Number(installerAmt) / 1e9, installer: W.installer.address, installerBalanceSol: Number(await balance(W.installer.address)) / 1e9, tx: explorer(paySig) })
 } catch (e) { record('withdraw-migration-fee', { result: 'FAILED', error: String(e.message || e).slice(0, 800) }) }
