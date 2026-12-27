@@ -1,10 +1,10 @@
 {
   "name": "kinvolt-devnet-spike",
   "version": "1.0.0",
-  "description": "",
+  "description": "Kinvolt devnet demonstration: Meteora DBC funding, Squads multisig approval, household registry simulation. Devnet only; no real funds.",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node --test src/registry.test.mjs"
   },
   "keywords": [],
   "author": "",
