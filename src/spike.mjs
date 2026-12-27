@@ -17,6 +17,7 @@ import {
 } from '@meteora-ag/dynamic-bonding-curve-sdk'
 
 import { assertDevnetEndpoint, assertDevnetRpc, rpcEndpointFromEnv, wsEndpointFromRpc } from './devnet-guard.mjs'
+import { TOKEN_METADATA_URI } from './token-metadata.mjs'
 const RPC = assertDevnetEndpoint(rpcEndpointFromEnv())
 const rpc = createSolanaRpc(RPC)
 await assertDevnetRpc(rpc, RPC)
@@ -117,7 +118,7 @@ if (!existing) {
 
   const poolIx = await client.creator.createPool({
     baseMint: W.baseMint, config: W.config.address, name: 'Kinvolt', symbol: 'KINV',
-    uri: 'https://meteco.xyz/shipmas/', payer: W.creator, poolCreator: W.creator,
+    uri: TOKEN_METADATA_URI, payer: W.creator, poolCreator: W.creator,
   })
   const sig2 = await send(poolIx.instructions, W.creator)
   record('create-pool', { baseMint: W.baseMint.address, tx: explorer(sig2) })

@@ -21,6 +21,7 @@ import {
 import { CpAmm } from '@meteora-ag/cp-amm-sdk'
 import { HouseholdRegistry, signRedeem } from './registry.mjs'
 import { assertDevnetEndpoint, assertDevnetRpc, rpcEndpointFromEnv, wsEndpointFromRpc } from './devnet-guard.mjs'
+import { TOKEN_METADATA_URI } from './token-metadata.mjs'
 
 const RPC = assertDevnetEndpoint(rpcEndpointFromEnv())
 const rpc = createSolanaRpc(RPC)
@@ -104,7 +105,7 @@ if (!existing) {
   record('create-config', { config: W.config.address, tx: explorer(await send(instructions, W.creator)) })
   const poolIx = await client.creator.createPool({
     baseMint: W.baseMint, config: W.config.address, name: 'Kinvolt', symbol: 'KINV',
-    uri: 'https://meteco.xyz/shipmas/', payer: W.creator, poolCreator: W.creator,
+    uri: TOKEN_METADATA_URI, payer: W.creator, poolCreator: W.creator,
   })
   record('create-pool', { baseMint: W.baseMint.address, tx: explorer(await send(poolIx.instructions, W.creator)) })
 } else log('pool already exists, resuming')

@@ -19,7 +19,30 @@ import {
   MigrationOption, MigrationFeeOption, ActivationType, NATIVE_MINT, getCurrentPoint,
 } from '@meteora-ag/dynamic-bonding-curve-sdk'
 import { HouseholdRegistry, signRedeem } from './registry.mjs'
+import { allocateHouseholdCredits } from './allocation.mjs'
 import { assertDevnetEndpoint, assertDevnetRpc, rpcEndpointFromEnv, wsEndpointFromRpc } from './devnet-guard.mjs'
+import { TOKEN_METADATA_URI } from './token-metadata.mjs'
+
+// Refuse to overwrite the completed recorded run. A deliberate new run must
+// pass --force-new-run and writes a timestamped state file instead.
+const COMPLETED_STATE_FILE = new URL('../state3.json', import.meta.url)
+const forceNewRun = process.argv.includes('--force-new-run')
+let priorState = null
+if (fs.existsSync(COMPLETED_STATE_FILE)) {
+  try { priorState = JSON.parse(fs.readFileSync(COMPLETED_STATE_FILE, 'utf8')) } catch { priorState = null }
+}
+const priorRunCompleted = Array.isArray(priorState?.steps) &&
+  priorState.steps.some((step) => step.step === 'registry-demo')
+if (priorRunCompleted && !forceNewRun) {
+  console.error('Refusing to rerun: state3.json records a completed multisig run and would be overwritten. Re-run with --force-new-run to write a timestamped state file instead.')
+  process.exit(2)
+}
+const STATE_FILE = priorRunCompleted
+  ? new URL(`../state3-${new Date().toISOString().replace(/[:.]/g, '-')}.json`, import.meta.url)
+  : COMPLETED_STATE_FILE
+const priorExecutionTx = priorState?.steps?.find(
+  (step) => step.step === 'vault-transaction-execute' && typeof step.tx === 'string' && step.tx.includes('/tx/'),
+)?.tx ?? null
 
 const RPC = assertDevnetEndpoint(rpcEndpointFromEnv())
 const connection = new Connection(RPC, 'confirmed')
@@ -62,7 +85,7 @@ for (const n of Object.keys(seeds)) {
   if (kit[n].address !== web3[n].publicKey.toBase58()) throw new Error(`address mismatch ${n}`)
 }
 const state = { steps: [] }
-const save = () => fs.writeFileSync(new URL('../state3.json', import.meta.url),
+const save = () => fs.writeFileSync(STATE_FILE,
   JSON.stringify(state, (k, v) => typeof v === 'bigint' ? v.toString() : v, 2))
 const record = (step, data) => { state.steps.push({ step, ...data }); log('STEP', step, JSON.stringify(data)); save() }
 const balance = async (addr) => (await rpc.getBalance(addr).send()).value
@@ -139,7 +162,7 @@ if (!existingPool) {
   record('create-config', { config: kit.config.address, tx: explorer(await sendKit(instructions, kit.creator)) })
   const poolIx = await client.creator.createPool({
     baseMint: kit.baseMint, config: kit.config.address, name: 'Kinvolt', symbol: 'KINV',
-    uri: 'https://meteco.xyz/shipmas/', payer: kit.creator, poolCreator: kit.creator,
+    uri: TOKEN_METADATA_URI, payer: kit.creator, poolCreator: kit.creator,
   })
   record('create-pool', { baseMint: kit.baseMint.address, tx: explorer(await sendKit(poolIx.instructions, kit.creator)) })
 }
@@ -263,8 +286,8 @@ const propState = await multisig.accounts.Proposal.fromAccountAddress(connection
 const alreadyExecuted = propState && propState.status.__kind === 'Executed'
 if (alreadyExecuted) {
   record('vault-transaction-execute', {
-    result: 'EXECUTED in prior run (tx 4GF9ghXPPM4z59nkPioiK13XTtDcet4JuAPdUViDYTm18SAhgmncir4EPrYPNuaWZUn35aU86EGrWvbTAh8uRaxM)',
-    tx: explorer('4GF9ghXPPM4z59nkPioiK13XTtDcet4JuAPdUViDYTm18SAhgmncir4EPrYPNuaWZUn35aU86EGrWvbTAh8uRaxM'),
+    result: 'EXECUTED in prior run',
+    ...(priorExecutionTx ? { tx: priorExecutionTx } : {}),
     installerBeforeSol: sol(installerBefore), installerAfterSol: sol(await balance(kit.installer.address)),
     installerReceivedSol: sol((await balance(kit.installer.address)) - installerBefore),
     expectedInstallerSol: sol(installerAmt), vaultAfterSol: sol(await balance(vaultPda.toBase58())),
@@ -348,7 +371,18 @@ if (!prop2) {
 const campaignId = 'compound-001-devnet-multisig'
 const reg = new HouseholdRegistry(campaignId)
 const householdAddrs = JSON.parse(fs.readFileSync(new URL('../state2.json', import.meta.url), 'utf8')).wallets
-for (let i = 1; i <= 10; i++) reg.addHousehold(householdAddrs[`household${i}`], `Household ${i}`, 50)
+const verifiedHouseholds = Array.from({ length: 10 }, (_, i) => ({
+  wallet: householdAddrs[`household${i + 1}`],
+  label: `Household ${i + 1}`,
+}))
+const availableCreditPoolKwh = 500
+const householdAllocations = allocateHouseholdCredits({
+  availableKwh: availableCreditPoolKwh,
+  verifiedHouseholds,
+})
+for (const [i, allocation] of householdAllocations.entries()) {
+  reg.addHousehold(allocation.household, verifiedHouseholds[i].label, allocation.creditKwh)
+}
 const snapshotJson = JSON.stringify(reg.snapshot())
 const snapshotHash = crypto.createHash('sha256').update(snapshotJson).digest('hex')
 fs.writeFileSync(new URL('../registry-snapshot3.json', import.meta.url), snapshotJson)
@@ -374,7 +408,7 @@ async function memoTx(signerKp, text, extraSigners = []) {
   }
   throw new Error(`memo tx not confirmed: ${sig}`)
 }
-const anchorSig = await memoTx(web3.creator, `kinvolt-registry-anchor:${campaignId}:sha256:${snapshotHash}:households:10:simulated-kwh-each:50`)
+const anchorSig = await memoTx(web3.creator, `kinvolt-registry-anchor:${campaignId}:sha256:${snapshotHash}:households:${verifiedHouseholds.length}:simulated-kwh-pool:${availableCreditPoolKwh}:equal-allocation-each:${householdAllocations[0].creditKwh}`)
 record('registry-anchor-memo', { snapshotSha256: snapshotHash, tx: explorer(anchorSig) })
 
 // verified redeem + on-chain receipt memo co-signed by household
