@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kinvolt — Compound 001</title>
+<style>
+:root{--ink:#2b1d10;--mut:#7a6752;--bg:#fff7ea;--card:#fffdf8;--amber:#f59e0b;--sun:#ffcf5c;--deep:#b45309;--green:#15803d;--red:#b91c1c;--line:#f0ddba}
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;background:radial-gradient(900px 500px at 50% -120px,#ffe9b8,transparent),var(--bg);color:var(--ink)}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 60px}
+header{text-align:center;padding:26px 8px 8px}.logo{font-size:44px;letter-spacing:-1px;font-weight:700}.logo span{color:var(--deep)}
+.tag{font-size:19px;line-height:1.45;margin:10px auto;max-width:560px}.sub{color:var(--mut);font-family:system-ui,sans-serif;font-size:14px;line-height:1.5}
+.roof{margin:22px auto 6px;max-width:560px;background:linear-gradient(#2b1d10,#45301a);border-radius:18px;padding:18px;color:#ffe9b8;text-align:center;box-shadow:0 14px 34px #b4530933}
+.windows{display:flex;gap:8px;justify-content:center;margin:12px 0 4px;flex-wrap:wrap}.win{width:38px;height:46px;border-radius:6px;background:#57402a;border:2px solid #7a5a36;transition:all .5s}.win.on{background:var(--sun);box-shadow:0 0 18px #ffcf5c;border-color:#ffe9b8}
+.roof small{font-family:system-ui,sans-serif;opacity:.85}
+nav{display:flex;gap:8px;margin:22px 0 14px;position:sticky;top:8px;z-index:5}
+nav button{flex:1;padding:13px 6px;border-radius:999px;border:1px solid var(--line);background:var(--card);font:600 14px system-ui,sans-serif;color:var(--mut);cursor:pointer}
+nav button.active{background:var(--ink);color:#ffe9b8;border-color:var(--ink)}
+section{display:none}.show{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin:14px 0;box-shadow:0 6px 22px #b4530912}
+h2{margin:0 0 6px;font-size:27px}h3{margin:18px 0 6px;font-size:19px}p{line-height:1.6}.small{font:14px/1.55 system-ui,sans-serif;color:var(--mut)}
+.bar{height:18px;background:#f6e7c8;border-radius:999px;overflow:hidden}.fill{height:100%;width:0;background:linear-gradient(90deg,var(--amber),var(--sun));transition:width .6s;border-radius:999px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}@media(max-width:520px){.grid{grid-template-columns:1fr 1fr}}
+.stat{background:#fff7ea;border:1px solid var(--line);border-radius:14px;padding:12px}.stat b{display:block;font-size:20px}.stat span{font:12px system-ui,sans-serif;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.btn{display:block;width:100%;padding:15px;border:0;border-radius:14px;background:var(--deep);color:white;font:700 16px system-ui,sans-serif;cursor:pointer;margin:10px 0}
+.btn:disabled{opacity:.45}.btn.ghost{background:white;color:var(--deep);border:1.5px solid var(--deep)}
+.feed{font:14px/1.6 system-ui,sans-serif}.feed div{padding:9px 0;border-bottom:1px dashed var(--line);display:flex;justify-content:space-between;gap:10px}
+a{color:var(--deep);font-weight:600}.note{background:#fff3d6;border-left:4px solid var(--amber);padding:12px 14px;border-radius:10px}
+.ok{color:var(--green);font-weight:700}.bad{color:var(--red);font-weight:700}
+.check label{display:flex;gap:10px;padding:11px 0;border-bottom:1px dashed var(--line);font:15px/1.45 system-ui,sans-serif;cursor:pointer}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--deep)}
+.approvers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.appr{text-align:center;border:1.5px solid var(--line);border-radius:14px;padding:12px 6px;font:13px system-ui,sans-serif}.appr.yes{border-color:var(--green);background:#f0fdf4}
+.states{display:flex;flex-wrap:wrap;gap:7px}.states span{font:600 12px system-ui,sans-serif;background:#fff7ea;border:1px solid var(--line);padding:7px 10px;border-radius:999px}
+footer{text-align:center;color:var(--mut);font:13px/1.6 system-ui,sans-serif;margin-top:28px}
+.badge{display:inline-block;font:700 11px system-ui,sans-serif;letter-spacing:.07em;text-transform:uppercase;background:#fef3c7;color:var(--deep);padding:5px 9px;border-radius:999px}
+
+.hero{padding:34px 6px 6px;text-align:center}.eyebrow{font:700 12px system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--deep)}
+.hero h1{font-size:clamp(30px,6vw,46px);line-height:1.18;margin:14px 0;letter-spacing:-.5px}
+.cta{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin:20px 0 4px}
+.cta button{flex:1 1 150px;padding:15px 10px;border-radius:14px;border:1.5px solid var(--deep);background:white;color:var(--deep);font:700 15px system-ui,sans-serif;cursor:pointer}
+.cta button:first-child{background:var(--deep);color:white}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}@media(max-width:560px){.steps{grid-template-columns:1fr}}
+.step{background:#fff7ea;border:1px solid var(--line);border-radius:16px;padding:16px}.step b{display:block;font-size:18px;margin:6px 0}.step .n{font:700 12px system-ui,sans-serif;color:var(--deep);text-transform:uppercase;letter-spacing:.08em}
+.proof{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}@media(max-width:560px){.proof{grid-template-columns:1fr}}
+.proof div{background:var(--ink);color:#ffe9b8;border-radius:16px;padding:16px;font:14px/1.55 system-ui,sans-serif}.proof b{display:block;font-family:Georgia,serif;font-size:17px;margin-bottom:5px}.proof a{color:var(--sun)}
+</style></head><body><div class="wrap">
+<header>
+<div class="logo">Kin<span>volt</span></div>
+<p class="tag"><strong>Anyone can fund the roof.<br>Only verified households can spend the power.</strong></p>
+<div class="roof"><div style="font-size:22px">☀️ Compound 001</div><div class="windows" id="windows"></div><small id="roofLabel">10 households · lights come on as funding grows</small></div>
+</header>
+
+<div class="hero">
+<div class="eyebrow">Kinvolt · Shared solar, funded together</div>
+<h1>Imagine ten families under one roof, all paying for power separately — because none of them can afford solar alone.</h1>
+<p class="tag"><strong>Together, they could.</strong></p>
+<p class="sub">Kinvolt helps the people who share a building fund one solar roof together — fairly, in the open, and with the money protected until the panels are proven up. It works for apartment blocks, shared houses, student housing and villages anywhere in the world.</p>
+<div class="cta">
+<button data-goto="fund">1 · Fund the roof</button>
+<button data-goto="verify">2 · Verify installation</button>
+<button data-goto="spend">3 · Spend power</button>
+</div>
+<p class="small">Live devnet demo below — real transactions, simulated power credits, no real money.</p>
+</div>
+
+<div class="card">
+<h2>How it works</h2>
+<div class="steps">
+<div class="step"><span class="n">Step 1 · Fund</span><b>Neighbours contribute together</b><span class="small">Households and supporters fund toward one clear target. The price barely moves, so early and late neighbours pay almost the same.</span></div>
+<div class="step"><span class="n">Step 2 · Verify</span><b>Panels up, then installer paid</b><span class="small">Installation evidence is checked and at least 2 of 3 representatives approve before 90% of the target pays the installer.</span></div>
+<div class="step"><span class="n">Step 3 · Spend</span><b>Verified households use power</b><span class="small">Power credits belong only to verified households in the building. Funding the roof does not buy someone else's electricity.</span></div>
+</div>
+</div>
+
+<div class="card">
+<h2>Why Meteora DBC?</h2>
+<p>Most token launches need someone rich to put up a big deposit first, and early buyers get a much cheaper price than everyone after them. That is wrong for neighbours.</p>
+<p>Meteora's Dynamic Bonding Curve (DBC) lets a compound start with <strong>no big deposit upfront</strong>, set a <strong>nearly flat price</strong> so neighbours pay almost the same, and name a <strong>clear target</strong> where funding completes. When the target is reached, most of the money can pay the installer and the rest seeds a small trading pool.</p>
+<p class="small">In plain words: DBC is the fair collection pot — everyone can see the target, the progress, and exactly where the money goes.</p>
+</div>
+
+<div class="card">
+<h2>Already proven on devnet</h2>
+<div class="proof">
+<div><b>☀️ Full journey worked</b>10 households + 2 supporters funded, one sold back fairly, target reached and graduated.<br><a href="https://explorer.solana.com/tx/TCxUMgmppmXZzWDc6hjah8JQLPn54dgzXkVL7tBD9bDdVStqBk1nbX3q69LzsH925x2cnMwquWMb5bMKVCmggbR?cluster=devnet" target="_blank" rel="noopener">Graduation transaction ↗</a></div>
+<div><b>🔐 2-of-3 multisig</b>Installer paid exactly 90% only after two approvals. One person alone could not move the money.<br><a href="https://explorer.solana.com/tx/4GF9ghXPPM4z59nkPioiK13XTtDcet4JuAPdUViDYTm18SAhgmncir4EPrYPNuaWZUn35aU86EGrWvbTAh8uRaxM?cluster=devnet" target="_blank" rel="noopener">Payment transaction ↗</a></div>
+<div><b>🏠 Registry anchored</b>The verified-household list is anchored on-chain so it cannot be quietly changed.<br><a href="https://explorer.solana.com/tx/2zhVbb4SEbnT2XG5UKwrjopjNkT7xrT6acjzuKKKiTZGuZWm6nD8gdryNPi6a4LDA7uLP4LJs27B3S5q9dy4S9DY?cluster=devnet" target="_blank" rel="noopener">Registry anchor ↗</a></div>
+</div>
+<p class="small"><strong>Honest limits, up front:</strong> this is a devnet demo, power credits are simulated, the trading pool is thin by design (90% funds the roof), and roof permission, metering rules, maintenance and legal review still need checking before any real compound. Full limits are at the bottom of this page — nothing hidden.</p>
+<div class="cta">
+<button data-goto="fund">Try the demo: Fund</button>
+<button data-goto="verify">Verify</button>
+<button data-goto="spend">Spend power</button>
+</div>
+</div>
+
+<nav id="screens">
+<button class="active" data-s="fund">1 · Fund</button>
+<button data-s="verify">2 · Verify</button>
+<button data-s="spend">3 · Spend power</button>
+</nav>
+
+<section id="fund" class="show">
+<div class="card">
+<span class="badge">Devnet demo · real rehearsal numbers</span>
+<h2>Fund the roof together</h2>
+<p>Ten households and two supporters funded Compound 001 on Solana devnet. Press the button to replay exactly what happened, step by step.</p>
+<div class="bar"><div class="fill" id="fill"></div></div>
+<p class="small" id="progressText">Reserve: 0 of 1.00544118 SOL target</p>
+<div class="grid">
+<div class="stat"><span>Paid in (gross)</span><b id="gross">0 SOL</b></div>
+<div class="stat"><span>Actually in reserve</span><b id="reserve">0 SOL</b></div>
+<div class="stat"><span>Trading fees (0.25%)</span><b id="fees">0 SOL</b></div>
+<div class="stat"><span>Sold back out</span><b id="sold">0 SOL</b></div>
+</div>
+<p class="small">Why are these different? “Paid in” is not the same as money in the pot. Small fees are taken on each contribution, and one household sold half back. We show all four numbers separately — never one inflated “raised” figure.</p>
+<button class="btn" id="stepBtn">Replay next contribution</button>
+<button class="btn ghost" id="resetBtn">Start again</button>
+<div class="feed" id="feed"></div>
+</div>
+<div class="card">
+<h3>A fair price for neighbours</h3>
+<p>The price barely moves while the compound is funding — it rises only <strong>1% from start to finish</strong>. The first neighbour and the last neighbour pay almost the same. Nobody profits by rushing in early: when Household 1 sold half back, they received almost exactly what they paid (+0.27%).</p>
+<p><a href="https://explorer.solana.com/tx/5tyTxTwtKRo8wJ63g6DP7ckSSpCWtiXFwcSmEPcEzydbvQDU4opFbhfc3Pk7UtHyvZv4cNCbviN8fiNCemuSjycY?cluster=devnet" target="_blank" rel="noopener">See the real sell-back transaction ↗</a></p>
+<div class="note"><strong>What the token is — plainly.</strong> Contributing gives you a transferable token recording participation in this campaign. It is <strong>not</strong> ownership of the roof, <strong>not</strong> a promise of profit or repayment, and <strong>not</strong> a right to electricity. Power credits are separate, and only for verified households (screen 3).</div>
+</div>
+</section>
+
+<section id="verify">
+<div class="card">
+<span class="badge">Installation · simulated evidence, real multisig</span>
+<h2>Prove the panels are up. Then pay.</h2>
+<p>The installer's money cannot move until installation is checked <em>and</em> at least <strong>2 of 3</strong> compound representatives approve. One person alone cannot move the money — we tested that too.</p>
+<div class="check" id="checks">
+<label><input type="checkbox"> Photos of panels mounted on the roof</label>
+<label><input type="checkbox"> Inverter switched on, generation reading visible</label>
+<label><input type="checkbox"> Household meters connected and tested</label>
+<label><input type="checkbox"> Installer invoice matches the agreed amount</label>
+</div>
+<p class="small">Evidence upload is a placeholder in this demo. In a real compound, photos and readings would be uploaded here before anyone can approve.</p>
+<h3>Approvals (2 of 3 needed)</h3>
+<div class="approvers">
+<div class="appr" id="a1">Representative A<br><b>waiting</b></div>
+<div class="appr" id="a2">Representative B<br><b>waiting</b></div>
+<div class="appr" id="a3">Representative C<br><b>waiting</b></div>
+</div>
+<button class="btn" id="approveBtn">Approve (next representative)</button>
+<button class="btn ghost" id="payBtn">Try to pay installer now</button>
+<p id="payResult" class="small"></p>
+<p class="small">Real devnet proof: installer paid exactly 90% of the target after two approvals —
+<a href="https://explorer.solana.com/tx/4GF9ghXPPM4z59nkPioiK13XTtDcet4JuAPdUViDYTm18SAhgmncir4EPrYPNuaWZUn35aU86EGrWvbTAh8uRaxM?cluster=devnet" target="_blank" rel="noopener">payment transaction ↗</a> ·
+<a href="https://explorer.solana.com/tx/TCxUMgmppmXZzWDc6hjah8JQLPn54dgzXkVL7tBD9bDdVStqBk1nbX3q69LzsH925x2cnMwquWMb5bMKVCmggbR?cluster=devnet" target="_blank" rel="noopener">graduation transaction ↗</a></p>
+</div>
+</section>
+
+<section id="spend">
+<div class="card">
+<span class="badge">Simulated kWh · demo balance</span>
+<h2>Spend your power credits</h2>
+<p>Each verified household received <strong>50 kWh of simulated power credits</strong> for this demo. No real electricity — the balance is labelled simulated everywhere it appears.</p>
+<div class="grid">
+<div class="stat"><span>Household 1 balance</span><b id="bal">50 kWh</b></div>
+<div class="stat"><span>Status</span><b style="color:var(--green)">Verified ✓</b></div>
+</div>
+<button class="btn" id="redeemBtn">Use 12.5 kWh</button>
+<button class="btn ghost" id="unverBtn">Try as an unverified supporter</button>
+<p id="spendResult" class="small"></p>
+<p class="small">The verified-household list is anchored on-chain, so it cannot be quietly changed:
+<a href="https://explorer.solana.com/tx/2zhVbb4SEbnT2XG5UKwrjopjNkT7xrT6acjzuKKKiTZGuZWm6nD8gdryNPi6a4LDA7uLP4LJs27B3S5q9dy4S9DY?cluster=devnet" target="_blank" rel="noopener">registry anchor ↗</a> ·
+<a href="https://explorer.solana.com/tx/5MzfEUGd18J4oX5GiXjJEzHL5QwRcT8eQ6SWPq7wcjUHmanAv9wyw7AEjZFfP64atYsBRCy3Dm5LEw7RFBebiyTc?cluster=devnet" target="_blank" rel="noopener">redemption receipt ↗</a></p>
+</div>
+</section>
+
+<div class="card">
+<h2>Honest limits</h2>
+<p><strong>Thin trading pool, by design.</strong> 90% of the money pays for the roof; only 10% seeds trading afterwards. Selling a large amount later would lose a lot to price impact. We chose funding the roof over trading liquidity, and we will never promise otherwise. The honest exit is selling back <em>before</em> funding completes — and even that is a market exit, not a guaranteed refund.</p>
+<p><strong>Not yet checked:</strong> roof ownership and permission, electricity and metering rules, maintenance funding, what happens when a household moves out, and trademark. A real pilot needs legal review first.</p>
+<p><strong>Demo, not production:</strong> devnet only, no real money, simulated kWh, evidence upload is a placeholder, and credit balances run in our module (anchored on-chain, not yet enforced by an on-chain program).</p>
+<h3>Where a campaign can be</h3>
+<div class="states"><span>Funding</span><span>Target reached</span><span>Installation pending</span><span>Installation verified</span><span>Lights on</span><span>Funding expired</span><span>Dispute</span></div>
+<p class="small">If funding expires before the target, contributors can sell back while the campaign is open — late sellers may receive less, so the deadline and rules are published before anyone contributes.</p>
+</div>
+
+<footer>Kinvolt · Compound 001 · Solana devnet demo<br>Anyone can fund the roof. Only verified households can spend the power.</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');
+ document.querySelectorAll('section').forEach(s=>s.classList.remove('show'));$(b.dataset.s).classList.add('show');window.scrollTo({top:0,behavior:'smooth'})});
+const wins=$('windows');for(let i=0;i<10;i++){const d=document.createElement('div');d.className='win';wins.appendChild(d)}
+// Real rehearsal steps: [label, grossIn, reserveAfter, tx]
+const steps=[
+['Household 1 contributes',.09,.089775,'pm1GqYD1o3gLswnUsr2qDG8oULnDqnUxK9jKycZ96KQyXtGk5rgKi6uWfFq3Q16tY3nmbP42ro5j6GSbpVFC9vJ'],
+['Household 2 contributes',.085,.1745625,'3Tgfd4XM99FX9msv7wXJsBmw8vX3fcLERvGi4yimHACzxAqTT18jEhscHqriF937SKYbBe684fMdLxJr2YdQYVPJ'],
+['Household 3 contributes',.08,.2543625,'28t95RV97EkbUPTRebaLgGviHQNcG8P8Q4ENRyffs5xfDEFnyoX34cjfaoXXUHt3QWVV2MDGtSJjkofxHwEX1Dfx'],
+['Household 4 contributes',.08,.3341625,'54wwubjqLz4NGjPJETsiR9rbrB7Z542Ag7dFMFyLcFrbkCv3xpo3XrRSygmA26rd9KrvWuuwW4XoUtgEYtgbfHco'],
+['Household 5 contributes',.075,.408975,'56pJQLViwS5jEv1B63xaZvDU8r7FUdeWp66fkKvMVqp496XfEw7DLa2WdhTWtGZXrZPcbMQzV95oAjxPypC4QzCQ'],
+['Household 6 contributes',.075,.4837875,'HNwgqNTSk7brA1qp34psBv7AdDrEXhLJQtagBwfkUrc2KMVfzy11Cs4SyVwHL1L39N7w1n7yC8smr78MnKuCzCJ'],
+['Household 7 contributes',.07,.5536125,'h3djZ6iHGyN48uaJuf2J1FjcCNFCNw18osLqmxCzQaAtPEiEYsy5sL4f5wKNky7c4fbz3Mh5cMD8DdpEuDjzPnr'],
+['Household 8 contributes',.07,.6234375,'3i4LSR9z6oyFnczCXw4XeLnxmAFn5kEfRPDermmMfyhg1nMvW7xM2SE48tu4VaVQHZNAF9GaoXfW9ecXr8MkKsHT'],
+['Household 9 contributes',.065,.688275,'2rLADwtF94fnJc5duRAT6fMUJf4ukaF3hyK22HS2STXyky4e3AwwJ1r7rds7tKAh9ueHX5TgaBWxGQ6jLM8XgT3J'],
+['Household 10 contributes',.065,.7531125,'2zN8LdUzByUkbyUPJQTUdENq3ezi6xCC3LZ9azVpBb8t6T7UA48uUJzXUMA8v5DXE19aYJpMqtoJAunwFxSzPZmk'],
+['Supporter 1 helps fund',.05,.8029875,'3rYAiVDokxF3wWEztNBJx6ybS8eJY2QNiQUxLtwdZeBRPCJrvnJJTefKjzEGSSQFKJ9D1iKhgKJsPUbbqfC6uXmA'],
+['Supporter 2 helps fund',.04,.8428875,'4EatTtgRFrNbSL54Bv4cxpYryxHwBZoVq1uMWU9cUYuYT7D4w7btrKhotpsWTfpLLzjnxZs1scWJ87YXKfqbj5Z9'],
+['Household 1 sells half back',-.04512031,.797654106,'5tyTxTwtKRo8wJ63g6DP7ckSSpCWtiXFwcSmEPcEzydbvQDU4opFbhfc3Pk7UtHyvZv4cNCbviN8fiNCemuSjycY'],
+['Final top-up — target reached 🎉',.208307844,1.00544118,'3m1tAAyiXeoYJEyaKn3PcgdF74FTL7YsSLALTnZ9gSo7oRQe8wWvEmBQLPVwYw7aZC86JGoWHMWZsmBGysutKG9M']];
+const TARGET=1.00544118;let i=0,gross=0,sold=0;
+const fmt=n=>n.toFixed(4).replace(/0+$/,'').replace(/\.$/,'')+' SOL';
+function render(reserve){
+ const fees=Math.max(0,gross-sold-reserve);
+ $('gross').textContent=fmt(gross);$('reserve').textContent=fmt(reserve);
+ $('fees').textContent=fmt(fees);$('sold').textContent=fmt(sold);
+ $('fill').style.width=Math.min(100,reserve/TARGET*100)+'%';
+ $('progressText').textContent=`Reserve: ${reserve.toFixed(5)} of ${TARGET} SOL target (${Math.round(reserve/TARGET*100)}%)`;
+ const lit=Math.round(reserve/TARGET*10);
+ [...wins.children].forEach((w,k)=>w.classList.toggle('on',k<lit));
+ $('roofLabel').textContent=reserve>=TARGET?'Target reached — the lights can come on ☀️':`10 households · ${lit} of 10 windows lit`;
+}
+$('stepBtn').onclick=()=>{
+ if(i>=steps.length)return;
+ const [label,amt,reserve,tx]=steps[i++];
+ if(amt>0)gross+=amt;else sold+=-amt;
+ const row=document.createElement('div');
+ row.innerHTML=`<span>${label}</span><span>${amt>0?'+':'−'}${Math.abs(amt).toFixed(4)} SOL · <a target="_blank" rel="noopener" href="https://explorer.solana.com/tx/${tx}?cluster=devnet">tx ↗</a></span>`;
+ $('feed').prepend(row);render(reserve);
+ if(i>=steps.length){$('stepBtn').textContent='Target reached — go to Verify →';$('stepBtn').onclick=()=>document.querySelector('[data-s=verify]').click()}
+};
+$('resetBtn').onclick=()=>location.reload();
+// Verify screen
+let approvals=0,paid=false;
+$('approveBtn').onclick=()=>{
+ const checked=[...document.querySelectorAll('#checks input')].every(c=>c.checked);
+ if(!checked){$('payResult').innerHTML='<span class="bad">Check the evidence first</span> — every item must be confirmed before approvals count.';return}
+ if(approvals>=3)return;approvals++;
+ const el=$('a'+approvals);el.classList.add('yes');el.innerHTML=el.innerHTML.replace('waiting','approved ✓');
+ $('payResult').textContent=approvals<2?'One approval recorded. The money still cannot move — try paying now and see.':'Two approvals recorded. The installer can now be paid.';
+ if(approvals>=3)$('approveBtn').disabled=true;
+};
+$('payBtn').onclick=()=>{
+ if(paid){$('payResult').innerHTML='<span class="ok">Already paid.</span>';return}
+ if(approvals<2){$('payResult').innerHTML='<span class="bad">Blocked.</span> Only '+approvals+' of 2 required approvals. One person alone cannot move the money — exactly as proven on devnet.';return}
+ paid=true;$('payResult').innerHTML='<span class="ok">Installer paid 90% of the target</span> (0.904897 SOL in the full rehearsal). The remaining 10% seeds the pool. See the real payment transaction below.';
+};
+// Spend screen
+let bal=50;
+$('redeemBtn').onclick=()=>{
+ if(bal<12.5){$('spendResult').innerHTML='<span class="bad">Not enough simulated credit left.</span>';return}
+ bal-=12.5;$('bal').textContent=bal+' kWh';
+ $('spendResult').innerHTML='<span class="ok">Done.</span> Household 1 used 12.5 simulated kWh. '+bal+' kWh remaining. Receipt anchored on-chain (link below).';
+};
+$('unverBtn').onclick=()=>{$('spendResult').innerHTML='<span class="bad">Rejected.</span> This wallet helped fund the roof, but it is not a verified household — so it cannot spend the power. Anyone can fund. Only verified households can spend.'};
+
+document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>{
+ document.querySelector('[data-s="'+b.dataset.goto+'"]').click();
+ setTimeout(()=>document.getElementById('screens').scrollIntoView({behavior:'smooth'}),60);
+});
+render(0);
+</script></body></html>
