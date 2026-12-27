@@ -1,0 +1,57 @@
+2026-12-26T19:10:57.449Z wallet creator EUXDdYVV4ute9FdQcQHWvkNZb3U2iwGwV5psA6fSFGYH
+2026-12-26T19:10:57.450Z wallet feeClaimer G73Tsw7BmcwMpH1rkTDP6e4qj8D5io3r7ihSMwoHkn9w
+2026-12-26T19:10:57.450Z wallet household1 ErQ4QaSi6YGWVQG5Pmhu8FboBNDujtpMtzATEWPNYqFr
+2026-12-26T19:10:57.450Z wallet household2 GqXbZn3dHUtjChuTA4h6aww56TNmSsFM6Q9LHZVSFPrU
+2026-12-26T19:10:57.450Z wallet supporter 5xmHFBjajbhZacxViw55jjc4nDZiL1WC37WLPfgc4fis
+2026-12-26T19:10:57.450Z wallet installer asauhZ6TXVLtPVgnHwBunjN2j5sKuNQ5rHXhcScGQHm
+2026-12-26T19:10:57.450Z wallet config FztktP3mYrrvNkmX72gjgRDD6LGQR8xGorrCXBShD1CH
+2026-12-26T19:10:57.450Z wallet baseMint NEPjeDVwyDhHTpofpW82ire2JzGBkxssQufE2ZJ1oS9
+2026-12-26T19:10:59.176Z STEP fund-consolidate {"tx":"https://explorer.solana.com/tx/iHKHV95vqpnPBhARxSWn9UahU4FdWKJnoypcbLZsTu1yALzyCkgwF1nioi3bUofWDr1rm7JemWKiPwgTFMW3LUP?cluster=devnet"}
+2026-12-26T19:11:00.747Z STEP fund-household1 {"tx":"https://explorer.solana.com/tx/4wYD5ggr4JxgfqXZD1xpkSf7ynYAKWBRjonNHAtMFheW96JoKWoNy6n23YK6fEnZ3wCEXjzG4tscGrqVNFU2f9Jh?cluster=devnet"}
+2026-12-26T19:11:02.501Z STEP fund-household2 {"tx":"https://explorer.solana.com/tx/3YB4FF4XJ3JNHM7ZRCwSb8oX34neZyW9gP1JAPYCaFdv1zFJxKSQWJceGRTaC28Ti6kMzvH18XnuPX28hyYFDanN?cluster=devnet"}
+2026-12-26T19:11:04.392Z STEP fund-supporter {"tx":"https://explorer.solana.com/tx/TYZrteHSPYJWCCDKxvixcezUZ8j2z69tAeA6vVw7jeoJUz3JCwtcV4hSqueGg57MgMxsd69d2qRhFNwwMuHsghd?cluster=devnet"}
+2026-12-26T19:11:04.491Z balance creator 0.079985
+2026-12-26T19:11:04.593Z balance feeClaimer 0.029995
+2026-12-26T19:11:04.706Z balance household1 0.03
+2026-12-26T19:11:04.804Z balance household2 0.03
+2026-12-26T19:11:04.903Z balance supporter 0.03
+2026-12-26T19:11:05.006Z balance installer 0
+2026-12-26T19:11:05.106Z balance config 0
+2026-12-26T19:11:05.205Z balance baseMint 0
+2026-12-26T19:11:05.209Z STEP curve-built {"thresholdLamports":"91403740","thresholdSol":0.09140374,"startPrice":0.00001,"migrationPrice":0.0000101}
+2026-12-26T19:11:06.840Z STEP create-config {"config":"FztktP3mYrrvNkmX72gjgRDD6LGQR8xGorrCXBShD1CH","tx":"https://explorer.solana.com/tx/5fnqVWGEjcphzT1P2iZ4q6RkTiUCiFyDHbL8JFd6eecZvdk9Ua9QjVAqFAYXXWjr9XaPghWZm7UkKH9gUDATSp8t?cluster=devnet"}
+2026-12-26T19:11:08.479Z STEP create-pool {"baseMint":"NEPjeDVwyDhHTpofpW82ire2JzGBkxssQufE2ZJ1oS9","tx":"https://explorer.solana.com/tx/4ia5DY9z1RSJ51txtrykvbWKc3oHP6k7sLhAbCTB3KmrLdQ8c62R4U1K6gLhL8uFBe8Voab3J8WE6N9hBEpNZGEC?cluster=devnet"}
+2026-12-26T19:11:08.925Z poolState keys [ 'publicKey', 'account' ] poolAddress GAbm4qKCwtmcdozzxMzydouSQNJQdsXfQF778EYsWjZB
+2026-12-26T19:11:08.925Z STEP pool {"pool":"GAbm4qKCwtmcdozzxMzydouSQNJQdsXfQF778EYsWjZB","baseMint":"NEPjeDVwyDhHTpofpW82ire2JzGBkxssQufE2ZJ1oS9","config":"FztktP3mYrrvNkmX72gjgRDD6LGQR8xGorrCXBShD1CH"}
+2026-12-26T19:11:09.333Z STEP pool-info {"label":"initial","quoteReserveLamports":"0","quoteReserveSol":0,"baseReserve":"10000000000","sqrtPrice":"1844674407370955161","isMigrated":0}
+2026-12-26T19:11:09.758Z quote buy-household1-0.02SOL in 20000000 out 1992830610 fee 40000 actualIn 19950000
+2026-12-26T19:11:11.041Z STEP buy-household1-0.02SOL {"who":"household1","amountIn":"20000000","quotedOut":"1992830610","tradingFee":"40000","tx":"https://explorer.solana.com/tx/Xv2gxfzKMercGjsmbJi89MpiNd24PmTYzmbnnvEQgZ1WZM7c6DMcxgZmF35BrN51mY7mqFSHNYaYc135AQWxcmW?cluster=devnet"}
+2026-12-26T19:11:11.160Z STEP pool-info {"label":"buy-household1-0.02SOL-after","quoteReserveLamports":"19950000","quoteReserveSol":0.01995,"baseReserve":"8007169390","sqrtPrice":"1846682514858882538","isMigrated":0}
+2026-12-26T19:11:11.717Z quote buy-household2-0.02SOL in 20000000 out 1988501256 fee 40000 actualIn 19950000
+2026-12-26T19:11:13.122Z STEP buy-household2-0.02SOL {"who":"household2","amountIn":"20000000","quotedOut":"1988501256","tradingFee":"40000","tx":"https://explorer.solana.com/tx/MrYciFCYaxR35ozzYoKyTvM1u9VY42vKmfy1S8dkXR8wUdmKYXYk6MX7dtE34RcLMgmqvavk7MLKzWEMPH875oi?cluster=devnet"}
+2026-12-26T19:11:13.241Z STEP pool-info {"label":"buy-household2-0.02SOL-after","quoteReserveLamports":"39900000","quoteReserveSol":0.0399,"baseReserve":"6018668134","sqrtPrice":"1848690622346809915","isMigrated":0}
+2026-12-26T19:11:13.802Z quote buy-supporter-0.01SOL in 10000000 out 992631526 fee 20000 actualIn 9975000
+2026-12-26T19:11:15.556Z STEP buy-supporter-0.01SOL {"who":"supporter","amountIn":"10000000","quotedOut":"992631526","tradingFee":"20000","tx":"https://explorer.solana.com/tx/ghRE5RrndXYyuoGJBrGDcxshASHk9zYGoj5XrwV4eNqShaThLpE4ioFHFJgA4ubz45Cp88PgSnf31ANKyffmdcA?cluster=devnet"}
+2026-12-26T19:11:15.642Z STEP pool-info {"label":"buy-supporter-0.01SOL-after","quoteReserveLamports":"49875000","quoteReserveSol":0.049875,"baseReserve":"5026036608","sqrtPrice":"1849694676090773603","isMigrated":0}
+2026-12-26T19:11:16.019Z quote sellback-household1-half in 996415305 out 9987969 fee 20027 actualIn 996415305
+2026-12-26T19:11:17.168Z STEP sellback-household1-half {"who":"household1","amountIn":"996415305","quotedOut":"9987969","tradingFee":"20027","tx":"https://explorer.solana.com/tx/5j474ks53mEu8Ac1a49mBkbGqD4Zbc8ARUtKEKgaAeauo9hU5AYJEKxhZCb5XNfCuPuEf4s4DJwtXnaHvxeU6mgo?cluster=devnet"}
+2026-12-26T19:11:17.303Z STEP pool-info {"label":"sellback-household1-half-after","quoteReserveLamports":"39861998","quoteReserveSol":0.039861998,"baseReserve":"6022451913","sqrtPrice":"1848686797113975437","isMigrated":0}
+2026-12-26T19:11:17.905Z STEP withdraw-before-graduation {"result":"FAILED AS EXPECTED","error":"Transaction simulation failed"}
+2026-12-26T19:11:18.038Z STEP pool-info {"label":"pre-graduation","quoteReserveLamports":"39861998","quoteReserveSol":0.039861998,"baseReserve":"6022451913","sqrtPrice":"1848686797113975437","isMigrated":0}
+2026-12-26T19:11:18.039Z need net lamports 51541742
+2026-12-26T19:11:18.133Z creator balance 0.061573075 gross needed 0.051770919
+2026-12-26T19:11:18.133Z WARNING creator balance may be insufficient for topup+fees
+file:///home/hatch/workspace/shipmas/kinvolt/node_modules/@meteora-ag/dynamic-bonding-curve-sdk/dist/chunk-YICCAIIU.js:1221
+    throw new Error(ProgramError.InsufficientLiquidity);
+          ^
+
+Error: Liquidity in bonding curve is insufficient
+    at getSwapResultFromExactInput (file:///home/hatch/workspace/shipmas/kinvolt/node_modules/@meteora-ag/dynamic-bonding-curve-sdk/dist/chunk-YICCAIIU.js:1221:11)
+    at swapQuoteExactIn (file:///home/hatch/workspace/shipmas/kinvolt/node_modules/@meteora-ag/dynamic-bonding-curve-sdk/dist/chunk-YICCAIIU.js:1700:18)
+    at swapQuote (file:///home/hatch/workspace/shipmas/kinvolt/node_modules/@meteora-ag/dynamic-bonding-curve-sdk/dist/chunk-YICCAIIU.js:1661:18)
+    at PoolService.swapQuote (file:///home/hatch/workspace/shipmas/kinvolt/node_modules/@meteora-ag/dynamic-bonding-curve-sdk/dist/index.js:18403:12)
+    at swap (file:///home/hatch/workspace/shipmas/kinvolt/src/spike.mjs:140:29)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async file:///home/hatch/workspace/shipmas/kinvolt/src/spike.mjs:174:3
+
+Node.js v24.22.1

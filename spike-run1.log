@@ -1,0 +1,21 @@
+2026-12-26T19:06:05.971Z wallet creator EUXDdYVV4ute9FdQcQHWvkNZb3U2iwGwV5psA6fSFGYH
+2026-12-26T19:06:05.972Z wallet feeClaimer G73Tsw7BmcwMpH1rkTDP6e4qj8D5io3r7ihSMwoHkn9w
+2026-12-26T19:06:05.972Z wallet household1 ErQ4QaSi6YGWVQG5Pmhu8FboBNDujtpMtzATEWPNYqFr
+2026-12-26T19:06:05.972Z wallet household2 GqXbZn3dHUtjChuTA4h6aww56TNmSsFM6Q9LHZVSFPrU
+2026-12-26T19:06:05.972Z wallet supporter 5xmHFBjajbhZacxViw55jjc4nDZiL1WC37WLPfgc4fis
+2026-12-26T19:06:05.972Z wallet installer asauhZ6TXVLtPVgnHwBunjN2j5sKuNQ5rHXhcScGQHm
+2026-12-26T19:06:05.972Z wallet config FztktP3mYrrvNkmX72gjgRDD6LGQR8xGorrCXBShD1CH
+2026-12-26T19:06:05.972Z wallet baseMint NEPjeDVwyDhHTpofpW82ire2JzGBkxssQufE2ZJ1oS9
+2026-12-26T19:07:49.760Z airdrop FAIL creator 2 HTTP error (410): Gone
+2026-12-26T19:07:50.306Z airdrop FAIL creator 1 HTTP error (410): Gone
+2026-12-26T19:07:50.891Z airdrop FAIL creator 0.5 HTTP error (410): Gone
+file:///home/hatch/workspace/shipmas/kinvolt/src/spike.mjs:70
+  throw new Error(`airdrop failed for ${name}`)
+        ^
+
+Error: airdrop failed for creator
+    at airdrop (file:///home/hatch/workspace/shipmas/kinvolt/src/spike.mjs:70:9)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async file:///home/hatch/workspace/shipmas/kinvolt/src/spike.mjs:77:1
+
+Node.js v24.22.1

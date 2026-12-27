@@ -1,0 +1,33 @@
+2026-12-26T19:11:38.955Z wallet creator EUXDdYVV4ute9FdQcQHWvkNZb3U2iwGwV5psA6fSFGYH
+2026-12-26T19:11:38.956Z wallet feeClaimer G73Tsw7BmcwMpH1rkTDP6e4qj8D5io3r7ihSMwoHkn9w
+2026-12-26T19:11:38.956Z wallet household1 ErQ4QaSi6YGWVQG5Pmhu8FboBNDujtpMtzATEWPNYqFr
+2026-12-26T19:11:38.956Z wallet household2 GqXbZn3dHUtjChuTA4h6aww56TNmSsFM6Q9LHZVSFPrU
+2026-12-26T19:11:38.956Z wallet supporter 5xmHFBjajbhZacxViw55jjc4nDZiL1WC37WLPfgc4fis
+2026-12-26T19:11:38.956Z wallet installer asauhZ6TXVLtPVgnHwBunjN2j5sKuNQ5rHXhcScGQHm
+2026-12-26T19:11:38.956Z wallet config FztktP3mYrrvNkmX72gjgRDD6LGQR8xGorrCXBShD1CH
+2026-12-26T19:11:38.956Z wallet baseMint NEPjeDVwyDhHTpofpW82ire2JzGBkxssQufE2ZJ1oS9
+2026-12-26T19:11:39.450Z balance creator 0.128262619
+2026-12-26T19:11:39.564Z balance feeClaimer 0.004995
+2026-12-26T19:11:39.677Z balance household1 0.001995
+2026-12-26T19:11:39.788Z balance household2 0.001995
+2026-12-26T19:11:39.901Z balance supporter 0.001995
+2026-12-26T19:11:40.014Z balance installer 0
+2026-12-26T19:11:40.126Z balance config 0.0030282
+2026-12-26T19:11:40.237Z balance baseMint 0.00054075
+2026-12-26T19:11:40.242Z STEP curve-built {"thresholdLamports":"91403740","thresholdSol":0.09140374,"startPrice":0.00001,"migrationPrice":0.0000101}
+2026-12-26T19:11:40.916Z existing pool found {"publicKey":"GAbm4qKCwtmcdozzxMzydouSQNJQdsXfQF778EYsWjZB","account":{"discriminator":{"0":213,"1":224,"2":5,"3":209,"4":98,"5":69,"6":119,"7":92},"poolState":{"volatilityTracker":{"lastUpdateTimestamp":"0","padding":{"0":0,"1":0,"2":0,"3":0,"4":0,"5":0,"6":0,"7":0},"sqrtPriceReference":"0","volatilityAccumulator":"0","volatilityReference":"0"},"config":"FztktP3mYrrvNkmX72gjgRDD6LGQR8xGorrCXBShD1CH","creator":"EUXDdYVV4ute9FdQcQHWvkNZb3U2iwGwV5psA6fSFGYH","baseMint":"NEPjeDVwyDhHTpofpW82ire2JzG
+2026-12-26T19:11:41.055Z poolState keys [ 'publicKey', 'account' ] poolAddress GAbm4qKCwtmcdozzxMzydouSQNJQdsXfQF778EYsWjZB
+2026-12-26T19:11:41.056Z STEP pool {"pool":"GAbm4qKCwtmcdozzxMzydouSQNJQdsXfQF778EYsWjZB","baseMint":"NEPjeDVwyDhHTpofpW82ire2JzGBkxssQufE2ZJ1oS9","config":"FztktP3mYrrvNkmX72gjgRDD6LGQR8xGorrCXBShD1CH"}
+2026-12-26T19:11:41.209Z STEP pool-info {"label":"initial","quoteReserveLamports":"39861998","quoteReserveSol":0.039861998,"baseReserve":"6022451913","sqrtPrice":"1848686797113975437","isMigrated":0}
+2026-12-26T19:11:41.361Z STEP pool-info {"label":"pre-graduation","quoteReserveLamports":"39861998","quoteReserveSol":0.039861998,"baseReserve":"6022451913","sqrtPrice":"1848686797113975437","isMigrated":0}
+2026-12-26T19:11:41.361Z need net lamports 51541742
+2026-12-26T19:11:41.475Z creator balance 0.128262619 gross needed 0.05167092
+2026-12-26T19:11:42.006Z quote buy-creator-topup-to-threshold in 51670920 out 5117463912 fee 103343 actualIn 51541742
+2026-12-26T19:11:43.637Z STEP buy-creator-topup-to-threshold {"who":"creator","amountIn":"51670920","quotedOut":"5117463912","tradingFee":"103343","tx":"https://explorer.solana.com/tx/2NCyMSaND9M8wK4e3GDz1hR1MPJA7pqzJyzZoYPRZXNcnnru7tC9tzhRUsQqCpkztEVfEBHFRTasbtmkGSxioKox?cluster=devnet"}
+2026-12-26T19:11:43.763Z STEP pool-info {"label":"buy-creator-topup-to-threshold-after","quoteReserveLamports":"91403740","quoteReserveSol":0.09140374,"baseReserve":"904988001","sqrtPrice":"1853874835111520350","isMigrated":0}
+2026-12-26T19:11:43.929Z STEP pool-info {"label":"post-topup","quoteReserveLamports":"91403740","quoteReserveSol":0.09140374,"baseReserve":"904988001","sqrtPrice":"1853874835111520350","isMigrated":0}
+2026-12-26T19:11:45.299Z STEP migrate-damm-v2 {"tx":"https://explorer.solana.com/tx/4p51d9PZAQmtziQYxdjYmAg1JffhQQX7VrC1gWJs7iVc11AfSHZrY84y7g9F3NYxrBDrtXMS5xPvHe2RBq2jB6xA?cluster=devnet","firstPositionNft":"CjYnCmYyGt5ghxy6W9caZcNVrPipAwh3VGMwbtx25Trc","secondPositionNft":"AAJ9UT8u1Z8z19fUhm1avmtFsBJZtJpVAC9LKhu77Jja"}
+2026-12-26T19:11:45.376Z STEP pool-info {"label":"post-migration","quoteReserveLamports":"91403740","quoteReserveSol":0.09140374,"baseReserve":"904988001","sqrtPrice":"1853874835111520350","isMigrated":1}
+2026-12-26T19:11:46.686Z STEP withdraw-migration-fee {"tx":"https://explorer.solana.com/tx/67dLVW2exZ1ChoPbup2xFTqPHeDszGuW6EQizdasyYfrNKzhrays8rDWQK4U7zBVTRkBK9ANfwQWweYtX7eqhXJG?cluster=devnet","feeClaimerBeforeSol":0.004995,"feeClaimerAfterSol":0.087253366,"receivedSol":0.082258366}
+2026-12-26T19:11:47.739Z STEP pay-installer {"amountSol":0.082263366,"installer":"asauhZ6TXVLtPVgnHwBunjN2j5sKuNQ5rHXhcScGQHm","installerBalanceSol":0.082263366,"tx":"https://explorer.solana.com/tx/44aEhE8Rw4b48ABacYVtbU4T39vPejh1jJo3BP3ghkynB8oRcuLBFjZnsFN58xWadUdctHiVWK14nN1KoWxajc4k?cluster=devnet"}
+2026-12-26T19:11:47.740Z DONE
