@@ -245,7 +245,7 @@ footer{margin-top:84px;background:var(--ink);color:#d8c6ab}
    <div class="body">
     <span class="step-n">Step 3 · Spend</span>
     <h3>Household power allocation</h3>
-    <p>Power credits are allocated to verified households under the compound's eligibility rules. Campaign token ownership does not confer access to the electricity supply.</p>
+    <p>Verified households receive an equal base allocation from the available power-credit pool. Allocation is household-based, not contribution-weighted: contributing more does not buy more credits. Supporters receive the campaign token and a public contribution record, not electricity rights.</p>
     <div class="foot"><div class="num">90%</div><div class="cap">Of the migration threshold allocated to installation funding</div></div>
    </div>
   </div>
@@ -346,7 +346,7 @@ footer{margin-top:84px;background:var(--ink);color:#d8c6ab}
    <h3>A 1% price range throughout the funding period</h3>
    <p>The campaign's configured curve limits the price increase between opening and graduation. Under this configuration, the maximum price is 1% above the starting price. In the recorded rehearsal, Household 1 sold half of its position before graduation and received 0.27% more than the amount paid for that portion; outcomes depend on execution and fees.</p>
    <p><a href="https://explorer.solana.com/tx/5tyTxTwtKRo8wJ63g6DP7ckSSpCWtiXFwcSmEPcEzydbvQDU4opFbhfc3Pk7UtHyvZv4cNCbviN8fiNCemuSjycY?cluster=devnet" target="_blank" rel="noopener">View sell-back transaction ↗</a></p>
-   <div class="note"><strong style="font-weight:500">Campaign token.</strong> The campaign token is a transferable asset distributed through the infrastructure funding campaign. Its ownership does not establish ownership of the installation, confer electricity rights, or guarantee repayment or financial returns. Original contributions are recorded separately from current token ownership. Household power credits are also separate and are allocated only to verified households.</div>
+   <div class="note"><strong style="font-weight:500">Campaign token.</strong> The campaign token is a transferable asset distributed through the infrastructure funding campaign. Its ownership does not establish ownership of the installation, confer electricity rights, or guarantee repayment or financial returns. Original contributions are recorded separately from current token ownership. Household power credits are also separate. Verified households receive an equal base allocation from the available pool; contribution size does not change that allocation. External supporters receive the campaign token and a public contribution record, with no electricity rights.</div>
   </div>
  </section>
 
@@ -383,7 +383,7 @@ footer{margin-top:84px;background:var(--ink);color:#d8c6ab}
   <div class="panel">
    <span class="chip">Power-credit simulation · simulated kWh balance</span>
    <h3>Use your power credits (simulation)</h3>
-   <p>Each verified household was allocated 50 kWh of simulated power credits for this demonstration. Clicking below changes a local simulated balance only; it does not call the registry module or submit a transaction. These credits do not represent delivered electricity.</p>
+   <p>Each verified household was allocated an equal base share of the simulated pool: 500 kWh divided among ten verified households, or 50 kWh each. This allocation is not contribution-weighted, and supporters do not receive power credits for funding the campaign. Clicking below changes a local simulated balance only; it does not call the registry module or submit a transaction. These credits do not represent delivered electricity.</p>
    <div class="grid" style="grid-template-columns:1fr 1fr">
     <div class="stat"><span>Household 1 balance</span><b id="bal">50 kWh</b></div>
     <div class="stat"><span>Status</span><b style="color:var(--green)">Verified ✓</b></div>
