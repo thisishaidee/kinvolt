@@ -19,6 +19,17 @@ import {
 import { assertDevnetEndpoint, assertDevnetRpc, rpcEndpointFromEnv, wsEndpointFromRpc } from './devnet-guard.mjs'
 import { TOKEN_METADATA_URI } from './token-metadata.mjs'
 import { installerAllocationLamports } from './accounting.mjs'
+import { guardCompletedState } from './state-guard.mjs'
+
+// Refuse to overwrite the completed recorded run (state.json ends at
+// pay-installer). A deliberate new run must pass --force-new-run and writes
+// a timestamped state file instead. Checked before any network/wallet work.
+const { stateFile: STATE_FILE } = guardCompletedState({
+  completedFile: new URL('../state.json', import.meta.url),
+  baseName: 'state',
+  completionStep: 'pay-installer',
+})
+
 const RPC = assertDevnetEndpoint(rpcEndpointFromEnv())
 const rpc = createSolanaRpc(RPC)
 await assertDevnetRpc(rpc, RPC)
@@ -75,7 +86,7 @@ async function airdrop(name, sol) {
 }
 
 const state = { wallets: Object.fromEntries(NAMES.map(n => [n, W[n].address])), steps: [] }
-const record = (step, data) => { state.steps.push({ step, ...data }); log('STEP', step, JSON.stringify(data)); fs.writeFileSync(new URL('../state.json', import.meta.url), JSON.stringify(state, (k, v) => typeof v === 'bigint' ? v.toString() : v, 2)) }
+const record = (step, data) => { state.steps.push({ step, ...data }); log('STEP', step, JSON.stringify(data)); fs.writeFileSync(STATE_FILE, JSON.stringify(state, (k, v) => typeof v === 'bigint' ? v.toString() : v, 2)) }
 
 // --- fund ---
 // funding: public RPC faucet closed (410); 0.1 SOL drips via 0tx.io to creator+feeClaimer.

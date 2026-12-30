@@ -23,6 +23,16 @@ import { HouseholdRegistry, signRedeem } from './registry.mjs'
 import { assertDevnetEndpoint, assertDevnetRpc, rpcEndpointFromEnv, wsEndpointFromRpc } from './devnet-guard.mjs'
 import { TOKEN_METADATA_URI } from './token-metadata.mjs'
 import { installerAllocationLamports } from './accounting.mjs'
+import { guardCompletedState } from './state-guard.mjs'
+
+// Refuse to overwrite the completed recorded run (state2.json ends at
+// registry-demo). A deliberate new run must pass --force-new-run and writes
+// a timestamped state file instead. Checked before any network/wallet work.
+const { stateFile: STATE_FILE } = guardCompletedState({
+  completedFile: new URL('../state2.json', import.meta.url),
+  baseName: 'state2',
+  completionStep: 'registry-demo',
+})
 
 const RPC = assertDevnetEndpoint(rpcEndpointFromEnv())
 const rpc = createSolanaRpc(RPC)
@@ -63,7 +73,7 @@ for (const n of NAMES) W[n] = await createKeyPairSignerFromPrivateKeyBytes(Buffe
 for (const n of NAMES) log('wallet', n, W[n].address)
 
 const state = { wallets: Object.fromEntries(NAMES.map(n => [n, W[n].address])), steps: [], accounting: [] }
-const save = () => fs.writeFileSync(new URL('../state2.json', import.meta.url),
+const save = () => fs.writeFileSync(STATE_FILE,
   JSON.stringify(state, (k, v) => typeof v === 'bigint' ? v.toString() : v, 2))
 const record = (step, data) => { state.steps.push({ step, ...data }); log('STEP', step, JSON.stringify(data)); save() }
 const balance = async (addr) => (await rpc.getBalance(addr).send()).value
