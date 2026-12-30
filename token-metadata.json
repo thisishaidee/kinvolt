@@ -1,1 +1,10 @@
-{"description":"Kinvolt campaign token for collectively financing shared solar installations. Anyone can fund the roof; only verified households can spend the power. Campaign token ownership does not confer electricity rights, installation ownership, repayment, or financial returns.","external_url":"https://github.com/thisishaidee/kinvolt","image":"https://raw.githubusercontent.com/thisishaidee/kinvolt/main/app/assets/logo-mark.png","name":"Kinvolt","properties":{"electricity_rights_conferred":false},"symbol":"KINV"}
+{
+  "description": "Kinvolt lets a shared building fund rooftop solar together. Anyone can fund the roof; only verified households can spend the power.",
+  "external_url": "https://github.com/thisishaidee/kinvolt",
+  "image": "https://raw.githubusercontent.com/thisishaidee/kinvolt/main/app/assets/logo-mark.png",
+  "name": "Kinvolt",
+  "properties": {
+    "electricity_rights_conferred": false
+  },
+  "symbol": "KINV"
+}
