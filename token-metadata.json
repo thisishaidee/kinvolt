@@ -1,6 +1,6 @@
 {
   "description": "Kinvolt lets a shared building fund rooftop solar together. Anyone can fund the roof; only verified households can spend the power.",
-  "external_url": "https://github.com/thisishaidee/kinvolt",
+  "external_url": "https://kinvolt.vercel.app",
   "image": "https://raw.githubusercontent.com/thisishaidee/kinvolt/main/app/assets/logo-mark.png",
   "name": "Kinvolt",
   "properties": {

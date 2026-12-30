@@ -1,7 +1,7 @@
 {
   "name": "kinvolt-devnet-spike",
   "version": "1.0.0",
-  "description": "Kinvolt devnet demonstration: Meteora DBC funding, Squads multisig approval, household registry simulation. Devnet only; no real funds.",
+  "description": "Kinvolt: shared solar funded on Meteora DBC. Devnet demonstration plus Shipmas mainnet token launch; power credits simulated, no electricity rights.",
   "main": "index.js",
   "scripts": {
     "test": "node --test src/registry.test.mjs src/devnet-guard.test.mjs src/accounting.test.mjs src/allocation.test.mjs src/multisig-state.test.mjs src/state-guard.test.mjs"

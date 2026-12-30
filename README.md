@@ -43,8 +43,9 @@ or returns are promised.
 
 ## Demo video
 
-Demo video to be added.
-
+Demo video (42s, captioned): `demo/kinvolt-demo.mp4` in this repo —
+https://github.com/thisishaidee/kinvolt/blob/main/demo/kinvolt-demo.mp4
+(plays in GitHub's file viewer).
 
 ## What has been proven — two separate recorded tests
 
@@ -153,13 +154,14 @@ enforcement remains future work. CI runs unit tests only
 
 ## Interface
 
-`app/index.html` is the canonical demonstration page (landing page plus
-three screens: collective funding, installation verification, household
-power allocation). `app/screen1-mockup.html`,
+The React and TypeScript app in `app-react/` is the live site at
+https://kinvolt.vercel.app (landing page plus Fund, Verify, Spend power,
+States and Proof screens). The mainnet token is live; the interactive
+demonstration runs on Solana devnet with test assets and simulated power
+credits, labelled separate from mainnet. `app/index.html` is the earlier
+single-file demonstration page. `app/screen1-mockup.html`,
 `app/screen2-mockup.html` and `app/screen3-mockup.html` are the
 individual screen mockups. Superseded duplicates are kept in `archive/` (mockup.html, logo-options.html); the three screen mockups remain in `app/` as current samples.
-
-The React and TypeScript app is in `app-react/` (landing page plus Fund, Verify, Spend power, States and Proof screens) and is live at https://kinvolt.vercel.app
 
 Interactions on the website simulate or replay recorded figures; they do
 not submit transactions. Recorded on-chain transactions are linked from
@@ -217,10 +219,10 @@ node src/recover.mjs --confirm         # consolidate devnet balances to creator
 
 ## Safety
 
-- **Devnet only.** Every script refuses a non-devnet RPC endpoint and
-  verifies the devnet genesis hash before running
-  (`src/devnet-guard.mjs`). Set `SOLANA_RPC_URL` only to a devnet
-  endpoint.
+- **Devnet scripts are devnet-only.** spike/rehearsal/multisig/inspect/
+  recover refuse a non-devnet RPC endpoint and verify the devnet genesis
+  hash (`src/devnet-guard.mjs`). The separate mainnet launch script
+  `src/mainnet-launch.mjs` requires `--confirm-mainnet`.
 - Wallet seeds are generated into `wallets*.json` (gitignored). Devnet
   keys must never be reused on mainnet, and private keys must never be
   committed or printed to logs.
