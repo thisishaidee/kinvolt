@@ -347,6 +347,7 @@ footer{margin-top:84px;background:var(--ink);color:#d8c6ab}
    <p>The campaign's configured curve limits the price increase between opening and graduation. Under this configuration, the maximum price is 1% above the starting price. In the recorded rehearsal, Household 1 sold half of its position before graduation and received 0.27% more than the amount paid for that portion; outcomes depend on execution and fees.</p>
    <p><a href="https://explorer.solana.com/tx/5tyTxTwtKRo8wJ63g6DP7ckSSpCWtiXFwcSmEPcEzydbvQDU4opFbhfc3Pk7UtHyvZv4cNCbviN8fiNCemuSjycY?cluster=devnet" target="_blank" rel="noopener">View sell-back transaction ↗</a></p>
    <div class="note"><strong style="font-weight:500">Campaign token.</strong> The campaign token is a transferable asset distributed through the infrastructure funding campaign. Its ownership does not establish ownership of the installation, confer electricity rights, or guarantee repayment or financial returns. Original contributions are recorded separately from current token ownership. Household power credits are also separate. Verified households receive an equal base allocation from the available pool; contribution size does not change that allocation. External supporters receive the campaign token and a public contribution record, with no electricity rights.</div>
+   <div class="note"><strong style="font-weight:500">Before you contribute.</strong> If the campaign expires below its target there is no automatic refund — the pool cannot force refunds or stop direct trading. Selling back is a market exit, not a refund: you may receive less than you paid. After graduation liquidity is thin by design (90% of the threshold funds the installation), so selling can move the price against you. Check price impact before selling; no liquidity is promised.</div>
   </div>
  </section>
 
@@ -401,6 +402,18 @@ footer{margin-top:84px;background:var(--ink);color:#d8c6ab}
 </div></div>
 
 <!-- ================= LIMITS ================= -->
+<section class="block" id="mainnet"><div class="wrap">
+ <p class="eyebrow">Mainnet launch</p>
+ <h2 class="title">Kinvolt is live on <span class="grey">Solana mainnet</span></h2>
+ <p class="lede">Token Kinvolt (KINV), supply 1,000,000,000. Token ownership does not confer electricity rights, installation ownership, repayment, or financial returns. If a campaign expires below target there is no automatic refund, and post-graduation liquidity is thin by design.</p>
+ <div class="note"><strong style="font-weight:500">Contract address</strong><br><code style="word-break:break-all">BFDAfVuLraBzN4zMSbpMuZ1E5R4Ey5b8ecPy1sZw7YE8</code><br>
+ DBC pool <code style="word-break:break-all">FnGRyjSHM4fdgTbECTsAdeRpuw4K2pzj8ZXeLwRa6caY</code><br>
+ DBC config <code style="word-break:break-all">GUAMWSkjWsZ1YPsQTM47HPqdYk2WsjX5EHfLwCaEgCM2</code><br>
+ Migration threshold 10.485239993 SOL · migration fee 90% · base fee 0.25%<br>
+ <a href="https://explorer.solana.com/address/BFDAfVuLraBzN4zMSbpMuZ1E5R4Ey5b8ecPy1sZw7YE8" target="_blank" rel="noopener">Token on Solana Explorer ↗</a> ·
+ <a href="https://explorer.solana.com/tx/5hbzbpP4br1Bo5it8VXxNT2E8yVpG2CLEy1u6nf5X51vFDcZeV1CSzPCnFZaQphxMfRcgVvmmtrFiKQ4pXbGLVqK" target="_blank" rel="noopener">Pool launch transaction ↗</a> ·
+ <a href="https://explorer.solana.com/tx/57Qgb32tusDMWWEraWYDFWAXH29UX7VUrfZQ9Soe4VoENmJtc4r7Zz2JkpNdmuXk4T7P95oGbpHk9NFmeUfyWiQ1" target="_blank" rel="noopener">Config transaction ↗</a></div>
+</div></section>
 <section class="block" id="limits"><div class="wrap">
  <div class="label">Current limitations</div>
  <h2 class="title">What this demonstration <span class="grey">does not yet establish</span></h2>
@@ -417,7 +430,11 @@ footer{margin-top:84px;background:var(--ink);color:#d8c6ab}
    <p>A production deployment would require additional security, operational and regulatory review.</p></div>
  </div>
 
- <h3 style="font-size:20px;font-weight:500;margin-top:34px">Campaign states</h3>
+   <div class="lcard"><h3>Household verification and signers</h3>
+   <p>A wallet alone is never enough: a designated verifier for the building must confirm a household lives there before it can hold or spend power credits, with a leaving rule agreed before launch. This process is not yet implemented. In production, multisig signers must be independent people who do not share keys or devices; in the demonstration all signers were demo wallets controlled by one operator.</p></div>
+  <div class="lcard"><h3>Maintenance, metering and legal</h3>
+   <p>Roof ownership and permission, metering, maintenance, residents moving out, and legal/electricity status are still unchecked. A maintenance fund is the named next step: cleaning, repairs and eventual replacement must be funded explicitly, not assumed away.</p></div>
+<h3 style="font-size:20px;font-weight:500;margin-top:34px">Campaign states</h3>
  <div class="states"><span>Funding in progress</span><span>Funding target reached</span><span>Awaiting installation</span><span>Installation approved</span><span>Operational</span><span>Funding period expired</span><span>Under dispute</span></div>
  <p class="small" style="max-width:760px">If the funding period ends before the target is reached, the campaign enters an expired state. Kinvolt may offer an extension vote under the published campaign rules. Token holders can still attempt to sell through the available market, but execution prices are not guaranteed. Late sellers may receive less than earlier sellers. Expiry does not trigger an automatic refund.</p>
 </div></section>
