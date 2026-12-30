@@ -472,7 +472,7 @@ export default function DemoApp() {
     ];
     mainBefore = (
       <div>
-        {H('Proof and limits', 'Open any card to check it on Solana devnet.')}
+        {H('Proof you can check', 'Open any card to check it on Solana devnet.')}
         <div className="bento">
           {card(
             'navy w4',
@@ -522,16 +522,20 @@ export default function DemoApp() {
             <p>Power credits, evidence upload and the buttons in this demo.</p>
           </div>
         </div>
-        <h2>Honest limits</h2>
-        <div className="lims">
-          {lim.map((x, i) => (
-            <div className={`c l${i % 4}`} key={x[0]}>
-              <span>{i + 1}</span>
-              <h3>{x[0]}</h3>
-              <p>{x[1]}</p>
-            </div>
-          ))}
-        </div>
+        <section className="questions questions-demo" aria-labelledby="demo-questions-title">
+          <h2 id="demo-questions-title">Questions before you fund</h2>
+          <p className="questions-sub">
+            Tap a question. The answer is plain, including what we are still fixing step by step.
+          </p>
+          <div className="question-list">
+            {lim.map((x, i) => (
+              <details key={x[0]} open={i === 0}>
+                <summary>{x[0]}</summary>
+                <p>{x[1]}</p>
+              </details>
+            ))}
+          </div>
+        </section>
         <h2>Records</h2>
         <p>
           {['RESULTS', 'RESULTS2', 'RESULTS3'].map((n, i) => (
@@ -555,8 +559,8 @@ export default function DemoApp() {
   return (
     <div id="app" data-k={route}>
       <nav className="tb">
-        <a className="logo brandmark" href="#top" style={{ textDecoration: 'none' }}>
-          <img src={logo} alt="Kinvolt logo" />kinvolt
+        <a className="logo brandmark" aria-label="Kinvolt" href="#top" style={{ textDecoration: 'none' }}>
+          <img src={logo} alt="" aria-hidden="true" /><span className="wordmark-rest">involt</span>
         </a>
         <div className="tabs">
           {VIEW_KEYS.map((x) => (
