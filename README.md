@@ -8,6 +8,10 @@ This repository is a **Solana devnet demonstration**. It uses test assets
 only; no real funds are involved and no real electricity is delivered.
 Power credits are simulated allocations.
 
+Live site: https://kinvolt.vercel.app
+
+The live site is a devnet demonstration with simulated power credits and recorded proof links.
+
 ## What has been proven — two separate recorded tests
 
 These were **separate campaigns**, not one continuous end-to-end run:
