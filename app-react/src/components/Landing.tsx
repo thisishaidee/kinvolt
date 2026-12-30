@@ -1,4 +1,4 @@
-import house from '../assets/house.jpg';
+const house = 'https://kinvolt-react-preview.vercel.app/assets/house-woWTZT6l.jpg';
 
 /**
  * landing page markup converted 1:1 from the original html file.
