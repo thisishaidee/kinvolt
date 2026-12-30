@@ -72,6 +72,8 @@ export class HouseholdRegistry {
     this.usedNonces = new Set()
     this.log = []
     this.maxLogEntries = (typeof options === 'object' && options.maxLogEntries) || 1000
+    this.now = (typeof options === 'object' && options.now) ||
+      (() => Math.floor(Date.now() / 1000))
     if (this.statePath && fs.existsSync(this.statePath)) this.#load()
   }
 
@@ -132,7 +134,8 @@ export class HouseholdRegistry {
     }
   }
 
-  redeem({ wallet, kwh, nonce, signature, expiresAt, nowSeconds = Math.floor(Date.now() / 1000) }) {
+  redeem({ wallet, kwh, nonce, signature, expiresAt }) {
+    const nowSeconds = this.now()
     const reject = (reason) => {
       this.#pushLog({ wallet, kwh, nonce, result: 'REJECTED', reason })
       this.#persist()
