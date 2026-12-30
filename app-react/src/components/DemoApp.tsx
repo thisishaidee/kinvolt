@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { B, L } from '../data/proofLinks';
 import type { ProofKey } from '../data/proofLinks';
 import { useAppEffects } from '../hooks/useLandingEffects';
+import logo from '../assets/logo.svg';
 
 /**
  * the demo app from the original file (its script 5), converted to
@@ -554,8 +555,8 @@ export default function DemoApp() {
   return (
     <div id="app" data-k={route}>
       <nav className="tb">
-        <a className="logo" href="#top" style={{ textDecoration: 'none' }}>
-          kinvolt
+        <a className="logo brandmark" href="#top" style={{ textDecoration: 'none' }}>
+          <img src={logo} alt="Kinvolt logo" />kinvolt
         </a>
         <div className="tabs">
           {VIEW_KEYS.map((x) => (

@@ -179,3 +179,10 @@ footer.dawn .ft{margin-top:64px!important}
  .dawn h2{margin:10px auto 18px!important}
  footer.dawn .ft{margin-top:44px!important;gap:24px}
 }
+
+.brandmark{display:inline-flex;align-items:center;gap:10px;line-height:1}
+.brandmark img{width:26px;height:32px;object-fit:cover;border-radius:7px;display:block;box-shadow:0 4px 14px #00000022}
+.brandmark-small{gap:7px}
+.brandmark-small img{width:17px;height:21px;border-radius:5px}
+.brandmark-footer img{width:30px;height:38px;border-radius:8px}
+@media(max-width:640px){.brandmark{gap:8px}.brandmark img{width:23px;height:29px;border-radius:6px}.brandmark-footer img{width:27px;height:34px}}
