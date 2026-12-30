@@ -123,7 +123,7 @@ export class HouseholdRegistry {
    * message, with sufficient balance and a fresh nonce.
    */
   #pushLog(entry) {
-    this.#pushLog(entry)
+    this.log.push(entry)
     // Cap the log so rejected requests cannot grow it without limit.
     // Replay protection lives in usedNonces, not the log, so trimming
     // old entries never reopens a used nonce.
