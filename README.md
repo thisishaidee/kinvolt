@@ -43,9 +43,7 @@ or returns are promised.
 
 ## Demo video
 
-Demo video (42s, captioned): `demo/kinvolt-demo.mp4` in this repo —
-https://github.com/thisishaidee/kinvolt/blob/main/demo/kinvolt-demo.mp4
-(plays in GitHub's file viewer).
+Demo video (42s, captioned): attached to the Day 5 X post / to be added.
 
 ## What has been proven — two separate recorded tests
 
