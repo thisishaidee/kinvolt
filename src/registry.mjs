@@ -37,12 +37,19 @@ export function verifyWalletSignature(walletAddress, message, signatureBytes) {
   return crypto.verify(null, Buffer.from(message, 'utf8'), key, Buffer.from(signatureBytes))
 }
 
-export const redeemMessage = (campaignId, wallet, kwh, nonce) =>
-  `kinvolt-redeem:${campaignId}:${wallet}:${kwh}:${nonce}`
+// A signed redemption is only valid inside a short window: expiresAt is
+// a unix timestamp in seconds, part of the signed message, at most
+// REDEEM_MAX_WINDOW_SECONDS ahead. An old captured signature cannot be
+// presented later.
+export const REDEEM_MAX_WINDOW_SECONDS = 300
+export const redeemExpiry = (nowSeconds = Math.floor(Date.now() / 1000)) =>
+  nowSeconds + REDEEM_MAX_WINDOW_SECONDS
+export const redeemMessage = (campaignId, wallet, kwh, nonce, expiresAt) =>
+  `kinvolt-redeem:${campaignId}:${wallet}:${kwh}:${nonce}:${expiresAt}`
 
 /** Sign a redemption with a @solana/kit keypair signer. Returns Uint8Array sig. */
-export async function signRedeem(signer, campaignId, kwh, nonce) {
-  const msg = redeemMessage(campaignId, signer.address, kwh, nonce)
+export async function signRedeem(signer, campaignId, kwh, nonce, expiresAt) {
+  const msg = redeemMessage(campaignId, signer.address, kwh, nonce, expiresAt)
   const [sigs] = await signer.signMessages([
     { content: new TextEncoder().encode(msg), signatures: {} },
   ])
@@ -64,6 +71,7 @@ export class HouseholdRegistry {
     this.households = new Map() // wallet -> { label, creditKwh (simulated), redeemedKwh }
     this.usedNonces = new Set()
     this.log = []
+    this.maxLogEntries = (typeof options === 'object' && options.maxLogEntries) || 1000
     if (this.statePath && fs.existsSync(this.statePath)) this.#load()
   }
 
@@ -76,7 +84,7 @@ export class HouseholdRegistry {
       this.households.set(h.wallet, { label: h.label, creditKwh: h.creditKwh, redeemedKwh: h.redeemedKwh || 0 })
     }
     this.usedNonces = new Set(data.usedNonces || [])
-    this.log = Array.isArray(data.log) ? data.log : []
+    this.log = Array.isArray(data.log) ? data.log.slice(-this.maxLogEntries) : []
   }
 
   #persist() {
@@ -88,7 +96,7 @@ export class HouseholdRegistry {
     }
     fs.mkdirSync(path.dirname(path.resolve(this.statePath)), { recursive: true })
     const tmp = `${this.statePath}.tmp-${process.pid}`
-    fs.writeFileSync(tmp, JSON.stringify(data, null, 2))
+    fs.writeFileSync(tmp, JSON.stringify(data, null, 2), { mode: 0o600 })
     fs.renameSync(tmp, this.statePath) // atomic on same filesystem
   }
 
@@ -114,18 +122,33 @@ export class HouseholdRegistry {
    * household wallet presenting a valid signature over the canonical
    * message, with sufficient balance and a fresh nonce.
    */
-  redeem({ wallet, kwh, nonce, signature }) {
+  #pushLog(entry) {
+    this.#pushLog(entry)
+    // Cap the log so rejected requests cannot grow it without limit.
+    // Replay protection lives in usedNonces, not the log, so trimming
+    // old entries never reopens a used nonce.
+    if (this.log.length > this.maxLogEntries) {
+      this.log.splice(0, this.log.length - this.maxLogEntries)
+    }
+  }
+
+  redeem({ wallet, kwh, nonce, signature, expiresAt, nowSeconds = Math.floor(Date.now() / 1000) }) {
     const reject = (reason) => {
-      this.log.push({ wallet, kwh, nonce, result: 'REJECTED', reason })
+      this.#pushLog({ wallet, kwh, nonce, result: 'REJECTED', reason })
       this.#persist()
       return { ok: false, reason }
+    }
+    if (!Number.isFinite(expiresAt)) return reject('redemption expiry is required')
+    if (expiresAt < nowSeconds) return reject('redemption signature expired')
+    if (expiresAt > nowSeconds + REDEEM_MAX_WINDOW_SECONDS) {
+      return reject('redemption expiry is too far in the future')
     }
     if (!this.isVerified(wallet)) return reject('wallet is not a verified household')
     if (!Number.isFinite(kwh) || !(kwh > 0)) return reject('kwh must be a finite positive number')
     if (nonce === undefined || nonce === null || String(nonce).length === 0) return reject('nonce is required')
     const nonceKey = `${wallet}:${nonce}`
     if (this.usedNonces.has(nonceKey)) return reject('nonce already used (replay)')
-    const msg = redeemMessage(this.campaignId, wallet, kwh, nonce)
+    const msg = redeemMessage(this.campaignId, wallet, kwh, nonce, expiresAt)
     let valid = false
     try { valid = verifyWalletSignature(wallet, msg, signature) } catch { valid = false }
     if (!valid) return reject('invalid wallet signature')

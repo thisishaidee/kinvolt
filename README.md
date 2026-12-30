@@ -21,6 +21,19 @@ installation ownership, repayment, or financial returns.
 - DBC pool: `FnGRyjSHM4fdgTbECTsAdeRpuw4K2pzj8ZXeLwRa6caY`
 - DBC config: `GUAMWSkjWsZ1YPsQTM47HPqdYk2WsjX5EHfLwCaEgCM2`
 - Fee claimer / leftover receiver: `d1dfyseiCsk1xw8TVagMVG9jEeAU6xkdGhS6wRcrEmg`
+
+**Fee claimer custody disclosure (pending confirmation).** The fee
+claimer above is a **single wallet, not a multisig**. If this pool
+graduates, whoever controls that wallet receives the 90% migration
+fee, about **9.4 SOL** at the 10.485239993 SOL threshold. Who holds
+that wallet, and Haidee's access to it, is **confirmation pending**
+with the launch operator; this README will be updated once custody is
+confirmed in writing. The fee claimer cannot be changed on the
+existing config. Before any real installation funds are accepted, a
+new campaign must use a 2-of-3 multisig fee claimer with independent
+signers, evidence approval before installer payment, and a written
+custody record. Do not treat the current single wallet setup as safe
+for public installation money.
 - Curve: initial market cap 11 SOL, migration market cap 12 SOL,
   migration threshold 10.485239993 SOL, migration fee 90% (creator 0%),
   base trading fee 0.25%, dynamic fee off, DAMM v2 migration,
@@ -28,7 +41,11 @@ installation ownership, repayment, or financial returns.
 - Config transaction: https://explorer.solana.com/tx/57Qgb32tusDMWWEraWYDFWAXH29UX7VUrfZQ9Soe4VoENmJtc4r7Zz2JkpNdmuXk4T7P95oGbpHk9NFmeUfyWiQ1
 - Pool transaction: https://explorer.solana.com/tx/5hbzbpP4br1Bo5it8VXxNT2E8yVpG2CLEy1u6nf5X51vFDcZeV1CSzPCnFZaQphxMfRcgVvmmtrFiKQ4pXbGLVqK
 - Token explorer: https://explorer.solana.com/address/BFDAfVuLraBzN4zMSbpMuZ1E5R4Ey5b8ecPy1sZw7YE8
-- Metadata (logo + description): `token-metadata.json` in this repo
+- Metadata (logo + description): `token-metadata.json` in this repo.
+  The token metadata URI points at that file on the GitHub `main`
+  branch, so editing or removing it would change or break how the
+  token listing displays. The file stays in place; any future change
+  to it is a public, reviewable commit.
 - Launched with `src/mainnet-launch.mjs` using
   `@meteora-ag/dynamic-bonding-curve-sdk` + `@solana/kit` (no keys in repo;
   wallet/seed files are gitignored). It simulates before sending and
@@ -63,7 +80,17 @@ is a **resumed run** after that payment had already executed in the
 prior run, which is why it shows the installer receiving 0 in the
 resumed execution step; the actual payment transaction is
 `4GF9ghXPPM4z59nkPioiK13XTtDcet4JuAPdUViDYTm18SAhgmncir4EPrYPNuaWZUn35aU86EGrWvbTAh8uRaxM`
-(devnet, see `RESULTS3.md`).
+(devnet, see `RESULTS3.md`). Checked on chain: that transaction moved
+**0.180979407 SOL** to the installer wallet
+`asauhZ6TXVLtPVgnHwBunjN2j5sKuNQ5rHXhcScGQHm`, which is 90% of the
+0.20108823 SOL threshold. Reading the records: `state3.json` shows the
+installer receiving 0 in the resumed step because the payment had
+already executed before the resume; some Explorer links in the records
+are labelled `resumed-existing` because they point at transactions from
+the earlier run, and the clean threshold re-proof transaction is
+described as index 2 in the notes while being the third vault
+transaction overall. The recorded JSON files are evidence and are not
+edited to tidy these labels; this note is the explanation.
 
 The multisig members in that campaign were **demo wallets controlled by
 one operator**, not three independently controlled household
@@ -73,8 +100,11 @@ threshold was genuinely enforced, but signer independence and compound
 governance legitimacy were not demonstrated.
 
 The household registry (`src/registry.mjs`) is an off-chain module:
-signature checks, single-use nonces and simulated balances are enforced
-in that module, not by an on-chain program. A hash of a registry snapshot
+signature checks, single-use nonces, signed redemption expiry (five
+minute window, enforced in the module) and simulated balances are
+enforced in that module, not by an on-chain program. The redemption
+log is capped so rejected requests cannot grow it without limit;
+replay protection is kept separately from the log. A hash of a registry snapshot
 and a redemption receipt are anchored on-chain via Memo transactions;
 live balances and redemption enforcement remain off-chain.
 

@@ -19,11 +19,12 @@ import {
   deriveDammV2PoolAddress, DAMM_V2_MIGRATION_FEE_ADDRESS,
 } from '@meteora-ag/dynamic-bonding-curve-sdk'
 import { CpAmm } from '@meteora-ag/cp-amm-sdk'
-import { HouseholdRegistry, signRedeem } from './registry.mjs'
+import { HouseholdRegistry, signRedeem, redeemExpiry } from './registry.mjs'
 import { assertDevnetEndpoint, assertDevnetRpc, rpcEndpointFromEnv, wsEndpointFromRpc } from './devnet-guard.mjs'
 import { TOKEN_METADATA_URI } from './token-metadata.mjs'
 import { installerAllocationLamports } from './accounting.mjs'
 import { guardCompletedState } from './state-guard.mjs'
+import { expectedFailureResult, isPoolIncompleteError } from './expected-failure.mjs'
 
 // Refuse to overwrite the completed recorded run (state2.json ends at
 // registry-demo). A deliberate new run must pass --force-new-run and writes
@@ -67,7 +68,8 @@ seeds.creator = old.creator; seeds.feeClaimer = old.feeClaimer; seeds.installer 
 const HOUSEHOLDS = Array.from({ length: 10 }, (_, i) => `household${i + 1}`)
 const NAMES = ['creator', 'feeClaimer', 'installer', 'config', 'baseMint', ...HOUSEHOLDS, 'supporter1', 'supporter2']
 for (const n of NAMES) if (!seeds[n]) seeds[n] = crypto.randomBytes(32).toString('base64')
-fs.writeFileSync(W2_FILE, JSON.stringify(seeds, null, 2))
+fs.writeFileSync(W2_FILE, JSON.stringify(seeds, null, 2), { mode: 0o600 })
+fs.chmodSync(W2_FILE, 0o600) // owner read/write only, even if the file already existed
 const W = {}
 for (const n of NAMES) W[n] = await createKeyPairSignerFromPrivateKeyBytes(Buffer.from(seeds[n], 'base64'))
 for (const n of NAMES) log('wallet', n, W[n].address)
@@ -166,7 +168,7 @@ if (ps0.quoteReserve === 0n) {
     const sig = await send(instructions, W.feeClaimer)
     record('withdraw-before-graduation', { result: 'UNEXPECTED SUCCESS', tx: explorer(sig) })
   } catch (e) {
-    record('withdraw-before-graduation', { result: 'FAILED AS EXPECTED', error: String(e.message || e).slice(0, 400) })
+    record('withdraw-before-graduation', { result: expectedFailureResult(e, isPoolIncompleteError, 'PoolIsIncompleted'), error: String(e.message || e).slice(0, 400) })
   }
 
   const ps = await poolInfo('pre-topup')
@@ -238,11 +240,12 @@ try {
 // household registry + power credits, AFTER migration (no transfer-hook reliance)
 const reg = new HouseholdRegistry('compound-001-devnet-rehearsal')
 HOUSEHOLDS.forEach((n, i) => reg.addHousehold(W[n].address, `Household ${i + 1}`, 50)) // simulated kWh each
-const sigOk = await signRedeem(W.household1, reg.campaignId, 12.5, 'redeem-1')
-const r1 = reg.redeem({ wallet: W.household1.address, kwh: 12.5, nonce: 'redeem-1', signature: sigOk })
-const sigSup = await signRedeem(W.supporter1, reg.campaignId, 5, 'redeem-2')
-const r2 = reg.redeem({ wallet: W.supporter1.address, kwh: 5, nonce: 'redeem-2', signature: sigSup })
-const r3 = reg.redeem({ wallet: W.household1.address, kwh: 12.5, nonce: 'redeem-1', signature: sigOk })
+const redeemExpiresAt = redeemExpiry()
+const sigOk = await signRedeem(W.household1, reg.campaignId, 12.5, 'redeem-1', redeemExpiresAt)
+const r1 = reg.redeem({ wallet: W.household1.address, kwh: 12.5, nonce: 'redeem-1', signature: sigOk, expiresAt: redeemExpiresAt })
+const sigSup = await signRedeem(W.supporter1, reg.campaignId, 5, 'redeem-2', redeemExpiresAt)
+const r2 = reg.redeem({ wallet: W.supporter1.address, kwh: 5, nonce: 'redeem-2', signature: sigSup, expiresAt: redeemExpiresAt })
+const r3 = reg.redeem({ wallet: W.household1.address, kwh: 12.5, nonce: 'redeem-1', signature: sigOk, expiresAt: redeemExpiresAt })
 record('registry-demo', { verifiedRedeem: r1, unverifiedSupporterRedeem: r2, replayRedeem: r3, snapshot: reg.snapshot() })
 
 log('creator balance end SOL', sol(await balance(W.creator.address)))

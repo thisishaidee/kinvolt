@@ -18,12 +18,13 @@ import {
   TokenType, TokenDecimal, TokenAuthorityOption, BaseFeeMode, CollectFeeMode,
   MigrationOption, MigrationFeeOption, ActivationType, NATIVE_MINT, getCurrentPoint,
 } from '@meteora-ag/dynamic-bonding-curve-sdk'
-import { HouseholdRegistry, signRedeem } from './registry.mjs'
+import { HouseholdRegistry, signRedeem, redeemExpiry } from './registry.mjs'
 import { allocateHouseholdCredits } from './allocation.mjs'
 import { assertDevnetEndpoint, assertDevnetRpc, rpcEndpointFromEnv, wsEndpointFromRpc } from './devnet-guard.mjs'
 import { TOKEN_METADATA_URI } from './token-metadata.mjs'
 import { installerAllocationLamports } from './accounting.mjs'
 import { priorExecutionTxFor } from './multisig-state.mjs'
+import { expectedFailureResult, isInvalidProposalStatusError } from './expected-failure.mjs'
 
 // Refuse to overwrite the completed recorded run. A deliberate new run must
 // pass --force-new-run and writes a timestamped state file instead.
@@ -76,7 +77,8 @@ let seeds = fs.existsSync(W3_FILE) ? JSON.parse(fs.readFileSync(W3_FILE, 'utf8')
 seeds.creator = w1.creator; seeds.feeClaimerOld = w1.feeClaimer; seeds.installer = w1.installer
 seeds.household1 = w2.household1; seeds.supporter1 = w2.supporter1
 for (const n of ['config', 'baseMint', 'createKey']) if (!seeds[n]) seeds[n] = crypto.randomBytes(32).toString('base64')
-fs.writeFileSync(W3_FILE, JSON.stringify(seeds, null, 2))
+fs.writeFileSync(W3_FILE, JSON.stringify(seeds, null, 2), { mode: 0o600 })
+fs.chmodSync(W3_FILE, 0o600) // owner read/write only, even if the file already existed
 const kit = {}, web3 = {}
 for (const n of Object.keys(seeds)) {
   kit[n] = await createKeyPairSignerFromPrivateKeyBytes(Buffer.from(seeds[n], 'base64'))
@@ -307,7 +309,7 @@ if (alreadyExecuted) {
     })
     record('execute-with-1-approval', { result: 'UNEXPECTED SUCCESS', tx: explorer(sig) })
   } catch (e) {
-    record('execute-with-1-approval', { result: 'FAILED AS EXPECTED (threshold 2 not met)', error: String(e.message || e).slice(0, 500) })
+    record('execute-with-1-approval', { result: expectedFailureResult(e, isInvalidProposalStatusError, 'threshold 2 not met'), error: String(e.message || e).slice(0, 500) })
   }
   const approve2 = await retry('proposalApprove2', () => multisig.rpc.proposalApprove({
     connection, feePayer: web3.household1, member: web3.household1, multisigPda, transactionIndex,
@@ -356,7 +358,7 @@ if (!prop2) {
     })
     record('threshold-proof-execute-1-approval', { result: 'UNEXPECTED SUCCESS', tx: explorer(sig) })
   } catch (e) {
-    record('threshold-proof-execute-1-approval', { result: 'FAILED AS EXPECTED (1 of 2 approvals, threshold not met)', error: String(e.message || e).slice(0, 400) })
+    record('threshold-proof-execute-1-approval', { result: expectedFailureResult(e, isInvalidProposalStatusError, '1 of 2 approvals, threshold not met'), error: String(e.message || e).slice(0, 400) })
   }
   const pa2 = await retry('proposalApprove2-2', () => multisig.rpc.proposalApprove({
     connection, feePayer: web3.household1, member: web3.household1, multisigPda, transactionIndex: idx2, memo: 'Approve (2 of 2)',
@@ -414,8 +416,9 @@ const anchorSig = await memoTx(web3.creator, `kinvolt-registry-anchor:${campaign
 record('registry-anchor-memo', { snapshotSha256: snapshotHash, tx: explorer(anchorSig) })
 
 // verified redeem + on-chain receipt memo co-signed by household
-const sigOk = await signRedeem(kit.household1, campaignId, 12.5, 'redeem-ms-1')
-const r1 = reg.redeem({ wallet: kit.household1.address, kwh: 12.5, nonce: 'redeem-ms-1', signature: sigOk })
+const redeemExpiresAt = redeemExpiry()
+const sigOk = await signRedeem(kit.household1, campaignId, 12.5, 'redeem-ms-1', redeemExpiresAt)
+const r1 = reg.redeem({ wallet: kit.household1.address, kwh: 12.5, nonce: 'redeem-ms-1', signature: sigOk, expiresAt: redeemExpiresAt })
 let receiptSig = null
 if (r1.ok) {
   const receipt = { campaignId, wallet: kit.household1.address, kwh: 12.5, nonce: 'redeem-ms-1', remainingKwh: r1.remainingKwh, simulated: true }
@@ -423,9 +426,9 @@ if (r1.ok) {
   receiptSig = await memoTx(web3.creator, `kinvolt-redeem-receipt:${campaignId}:${kit.household1.address}:12.5kwh-simulated:nonce:redeem-ms-1:sha256:${receiptHash}`, [web3.household1])
   record('redeem-receipt-memo', { receiptSha256: receiptHash, tx: explorer(receiptSig) })
 }
-const sigSup = await signRedeem(kit.supporter1, campaignId, 5, 'redeem-ms-2')
-const r2 = reg.redeem({ wallet: kit.supporter1.address, kwh: 5, nonce: 'redeem-ms-2', signature: sigSup })
-const r3 = reg.redeem({ wallet: kit.household1.address, kwh: 12.5, nonce: 'redeem-ms-1', signature: sigOk })
+const sigSup = await signRedeem(kit.supporter1, campaignId, 5, 'redeem-ms-2', redeemExpiresAt)
+const r2 = reg.redeem({ wallet: kit.supporter1.address, kwh: 5, nonce: 'redeem-ms-2', signature: sigSup, expiresAt: redeemExpiresAt })
+const r3 = reg.redeem({ wallet: kit.household1.address, kwh: 12.5, nonce: 'redeem-ms-1', signature: sigOk, expiresAt: redeemExpiresAt })
 record('registry-demo', { verifiedRedeem: r1, unverifiedSupporterRedeem: r2, replayRedeem: r3 })
 
 log('creator balance end SOL', sol(await balance(kit.creator.address)))

@@ -4,7 +4,7 @@
   "description": "Kinvolt: shared solar funded on Meteora DBC. Devnet demonstration plus Shipmas mainnet token launch; power credits simulated, no electricity rights.",
   "main": "index.js",
   "scripts": {
-    "test": "node --test src/registry.test.mjs src/devnet-guard.test.mjs src/accounting.test.mjs src/allocation.test.mjs src/multisig-state.test.mjs src/state-guard.test.mjs"
+    "test": "node --test src/registry.test.mjs src/devnet-guard.test.mjs src/accounting.test.mjs src/allocation.test.mjs src/multisig-state.test.mjs src/state-guard.test.mjs src/expected-failure.test.mjs"
   },
   "keywords": [],
   "author": "",

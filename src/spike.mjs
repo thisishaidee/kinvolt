@@ -20,6 +20,7 @@ import { assertDevnetEndpoint, assertDevnetRpc, rpcEndpointFromEnv, wsEndpointFr
 import { TOKEN_METADATA_URI } from './token-metadata.mjs'
 import { installerAllocationLamports } from './accounting.mjs'
 import { guardCompletedState } from './state-guard.mjs'
+import { expectedFailureResult, isPoolIncompleteError } from './expected-failure.mjs'
 
 // Refuse to overwrite the completed recorded run (state.json ends at
 // pay-installer). A deliberate new run must pass --force-new-run and writes
@@ -61,7 +62,8 @@ const NAMES = ['creator', 'feeClaimer', 'household1', 'household2', 'supporter',
 let seeds = {}
 if (fs.existsSync(WALLET_FILE)) seeds = JSON.parse(fs.readFileSync(WALLET_FILE, 'utf8'))
 for (const n of NAMES) if (!seeds[n]) seeds[n] = crypto.randomBytes(32).toString('base64')
-fs.writeFileSync(WALLET_FILE, JSON.stringify(seeds, null, 2))
+fs.writeFileSync(WALLET_FILE, JSON.stringify(seeds, null, 2), { mode: 0o600 })
+fs.chmodSync(WALLET_FILE, 0o600) // owner read/write only, even if the file already existed
 const W = {}
 for (const n of NAMES) W[n] = await createKeyPairSignerFromPrivateKeyBytes(Buffer.from(seeds[n], 'base64'))
 for (const n of NAMES) log('wallet', n, W[n].address)
@@ -174,7 +176,7 @@ try {
   const sig = await send(instructions, W.feeClaimer)
   record('withdraw-before-graduation', { result: 'UNEXPECTED SUCCESS', tx: explorer(sig) })
 } catch (e) {
-  record('withdraw-before-graduation', { result: 'FAILED AS EXPECTED', error: String(e.message || e).slice(0, 600) })
+  record('withdraw-before-graduation', { result: expectedFailureResult(e, isPoolIncompleteError, 'PoolIsIncompleted'), error: String(e.message || e).slice(0, 600) })
 }
 
 } // end !RESUME
