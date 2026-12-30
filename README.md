@@ -59,6 +59,45 @@ receive electricity rights or household power credits for contributing.
 A supporter who is also a verified household is eligible because of that
 separate household status, not because of the size of their contribution.
 
+## Production rules and honest warnings
+
+These rules are stated here and on the demonstration screens so nobody
+contributes under a false impression. They are design rules for a real
+deployment; the devnet demonstration does not enforce all of them yet.
+
+- **Household verification rule.** A wallet alone is never enough. Before
+  a household can hold or spend power credits, a designated verifier for
+  the building (for example the building manager or a named residents'
+  representative) must confirm the household actually lives there and bind
+  that household to its wallet. Credits are removed or reassigned when a
+  household moves out, under a leaving rule agreed before launch. This
+  verification process is not yet implemented; demo households are
+  labelled simulated.
+- **Independent signers.** In production the multisig signers must be
+  independent people who do not share keys or devices, so no single
+  operator can reach the approval threshold alone. In this demonstration
+  all signers were demo wallets controlled by one operator — disclosed,
+  not hidden — so threshold enforcement was proven, signer independence
+  was not.
+- **Failed campaign: expiry, no automatic refund.** If a campaign target
+  is not reached by its expiry, there is **no automatic refund**. The DBC
+  pool cannot force refunds or stop direct trading. Contributors who want
+  out must sell back into the pool themselves (see below), extend the
+  campaign by an agreed vote, or accept the position. This must be shown
+  on the Fund screen before anyone contributes.
+- **Thin pool and sell-back warning.** Selling back before graduation is
+  a market exit, not a refund: the price received depends on the pool at
+  that moment and can be less than was paid. After graduation the pool is
+  deliberately thin (90% of the threshold funds the installation), so
+  selling can move the price against the seller. Check the price impact
+  before selling; no post-graduation liquidity is promised.
+- **Still unchecked before real use:** roof ownership and permission,
+  metering, maintenance, residents moving out, and legal/electricity
+  status. A **maintenance fund** is the named next step — panels need
+  care, cleaning, repairs and eventual replacement long after
+  installation day, and that cost must be funded explicitly rather than
+  assumed away.
+
 ## Campaign record
 
 `campaign-record.json` links every recorded proof (funding rehearsal,
@@ -89,16 +128,46 @@ embedded in the HTML for single-file preview.
 
 ## Run
 
+Run the transaction scripts **in this order** — each step creates wallet
+files the next step reuses:
+
+1. `src/spike.mjs` — scaled spike. Creates `wallets.json` (creator,
+   feeClaimer, households, supporter, installer, config, mint) and prints
+   every wallet address. Fund the **creator** address it prints with
+   devnet SOL first (about **0.25 SOL** covers the ~0.0914 SOL threshold,
+   the 0.03 SOL distributions and fees); the script distributes to the
+   other wallets itself. On a fresh clone, run it once to generate and
+   print the creator address, fund that address, then run it again.
+2. `src/rehearsal.mjs` — full-size rehearsal. Reuses creator/feeClaimer/
+   installer from `wallets.json`, creates `wallets2.json`. Fund the same
+   **creator** wallet with about **2 SOL devnet** before running: it
+   distributes 0.095 SOL to each of ten households, 0.06/0.05 SOL to the
+   supporters and 0.02 SOL to the feeClaimer, then tops the pool up to
+   the ~1.005 SOL threshold and pays fees.
+3. `src/multisig.mjs` — multisig campaign. Reuses wallets from
+   `wallets.json`/`wallets2.json` and household addresses from
+   `state2.json`, creates `wallets3.json`. Fund the **creator** wallet
+   with about **0.5 SOL devnet** (0.201 SOL threshold, multisig/rent and
+   fees; the creator supplies the majority of the raise via the top-up).
+
+Recorded state files are evidence and are never silently overwritten:
+`state.json`, `state2.json` and `state3.json` are committed in this repo,
+so on a **fresh clone every script refuses to rerun** because a completed
+run is already recorded. A deliberate new run must pass
+`--force-new-run`, which writes a timestamped state file
+(`state-<timestamp>.json`, etc.) and leaves the recorded file untouched.
+Note a forced rerun still reuses the same wallet files and may reuse
+existing on-chain pools; it is a new recording, not a clean slate.
+
 ```bash
 npm install
-npm test                          # unit tests (registry, devnet guard, accounting, allocation)
-node src/spike.mjs                # scaled spike (funded devnet wallets needed)
-RESUME=1 node src/spike.mjs       # resume spike from graduation
-node src/rehearsal.mjs            # full-size rehearsal (~2 SOL devnet on creator)
-node src/multisig.mjs             # multisig campaign (refuses to overwrite a completed state3.json)
-node src/multisig.mjs --force-new-run  # deliberate new run; writes timestamped state
-node src/inspect.mjs              # read-only config/pool inspection
-node src/recover.mjs --confirm    # consolidate devnet balances to creator
+npm test                               # unit tests only; no transactions
+node src/spike.mjs --force-new-run     # 1. scaled spike (fresh clone: flag required, see above)
+RESUME=1 node src/spike.mjs            # resume an incomplete spike from graduation
+node src/rehearsal.mjs --force-new-run # 2. full-size rehearsal (~2 SOL devnet on creator)
+node src/multisig.mjs --force-new-run  # 3. multisig campaign (~0.5 SOL devnet on creator)
+node src/inspect.mjs                   # read-only config/pool inspection
+node src/recover.mjs --confirm         # consolidate devnet balances to creator
 ```
 
 ## Safety
