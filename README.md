@@ -1,16 +1,47 @@
-# Kinvolt — devnet demonstration
+# Kinvolt
+
+Live site: https://kinvolt.vercel.app
+
 
 Kinvolt is a design for shared solar installations for shared buildings,
 financed collectively on Meteora DBC. Anyone can fund the roof; only
 verified households can spend the power.
 
-This repository is a **Solana devnet demonstration**. It uses test assets
-only; no real funds are involved and no real electricity is delivered.
-Power credits are simulated allocations.
+The funding, multisig and registry work in this repository is a
+**Solana devnet demonstration** using test assets; no real electricity
+is delivered and power credits are simulated allocations. A Kinvolt
+token has also been launched on Solana mainnet (below) as the Shipmas
+mainnet launch. Token ownership does not confer electricity rights,
+installation ownership, repayment, or financial returns.
 
-Live site: https://kinvolt.vercel.app
+## Mainnet launch (Solana mainnet, 30 Dec 2026)
 
-The live site is a devnet demonstration with simulated power credits and recorded proof links.
+- Token: Kinvolt (KINV), supply 1,000,000,000, 6 decimals
+- Contract address (mint): `BFDAfVuLraBzN4zMSbpMuZ1E5R4Ey5b8ecPy1sZw7YE8`
+- DBC pool: `FnGRyjSHM4fdgTbECTsAdeRpuw4K2pzj8ZXeLwRa6caY`
+- DBC config: `GUAMWSkjWsZ1YPsQTM47HPqdYk2WsjX5EHfLwCaEgCM2`
+- Fee claimer / leftover receiver: `d1dfyseiCsk1xw8TVagMVG9jEeAU6xkdGhS6wRcrEmg`
+- Curve: initial market cap 11 SOL, migration market cap 12 SOL,
+  migration threshold 10.485239993 SOL, migration fee 90% (creator 0%),
+  base trading fee 0.25%, dynamic fee off, DAMM v2 migration,
+  partner permanent-locked LP 100%
+- Config transaction: https://explorer.solana.com/tx/57Qgb32tusDMWWEraWYDFWAXH29UX7VUrfZQ9Soe4VoENmJtc4r7Zz2JkpNdmuXk4T7P95oGbpHk9NFmeUfyWiQ1
+- Pool transaction: https://explorer.solana.com/tx/5hbzbpP4br1Bo5it8VXxNT2E8yVpG2CLEy1u6nf5X51vFDcZeV1CSzPCnFZaQphxMfRcgVvmmtrFiKQ4pXbGLVqK
+- Token explorer: https://explorer.solana.com/address/BFDAfVuLraBzN4zMSbpMuZ1E5R4Ey5b8ecPy1sZw7YE8
+- Metadata (logo + description): `token-metadata.json` in this repo
+
+Warnings that apply on mainnet exactly as on devnet: if a campaign
+expires below target there is **no automatic refund**; selling back is
+a market exit, not a refund, and post-graduation liquidity is thin by
+design (90% of the threshold is allocated to installation funding), so
+selling can move the price against the seller. No liquidity, repayment
+or returns are promised.
+
+## Demo video
+
+<!-- TODO: replace with hosted demo video link before final submission -->
+Demo video link: _to be added (Day 4 pitch video exists locally;
+hosted link pending)._
 
 ## What has been proven — two separate recorded tests
 
@@ -187,8 +218,8 @@ node src/recover.mjs --confirm         # consolidate devnet balances to creator
   `--confirm` flag.
 - Campaign pool creation uses `token-metadata.json` as token metadata.
   Scripts read its URI from `TOKEN_METADATA_URI`, defaulting to the raw
-  GitHub URL for that file. The metadata image is a placeholder and must
-  be replaced with the final hosted logo before production use.
+  GitHub URL for that file. The metadata image is the Kinvolt K-bolt logo
+  (`app/assets/logo-mark.png`).
 - Public devnet RPC airdrop is closed (HTTP 410); fund wallets via
   https://faucet.solana.com or https://0tx.io/drip.
 
