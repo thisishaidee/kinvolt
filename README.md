@@ -29,6 +29,10 @@ installation ownership, repayment, or financial returns.
 - Pool transaction: https://explorer.solana.com/tx/5hbzbpP4br1Bo5it8VXxNT2E8yVpG2CLEy1u6nf5X51vFDcZeV1CSzPCnFZaQphxMfRcgVvmmtrFiKQ4pXbGLVqK
 - Token explorer: https://explorer.solana.com/address/BFDAfVuLraBzN4zMSbpMuZ1E5R4Ey5b8ecPy1sZw7YE8
 - Metadata (logo + description): `token-metadata.json` in this repo
+- Launched with `src/mainnet-launch.mjs` using
+  `@meteora-ag/dynamic-bonding-curve-sdk` + `@solana/kit` (no keys in repo;
+  wallet/seed files are gitignored). It simulates before sending and
+  verifies config fields on-chain before creating the pool.
 
 Warnings that apply on mainnet exactly as on devnet: if a campaign
 expires below target there is **no automatic refund**; selling back is
@@ -39,9 +43,10 @@ or returns are promised.
 
 ## Demo video
 
-<!-- TODO: replace with hosted demo video link before final submission -->
-Demo video link: _to be added (Day 4 pitch video exists locally;
-hosted link pending)._
+Demo video (42s, captioned): `demo/kinvolt-demo.mp4` in this repo —
+https://github.com/thisishaidee/kinvolt/blob/main/demo/kinvolt-demo.mp4
+(plays in GitHub's file viewer once pushed; same file is attached to the
+Day 5 X post).
 
 ## What has been proven — two separate recorded tests
 
@@ -56,7 +61,12 @@ These were **separate campaigns**, not one continuous end-to-end run:
 2. **Multisig campaign** (`RESULTS3.md`): a separate smaller campaign
    with a 0.20108823 SOL threshold graduated, and 0.180979407 SOL (90% of
    that threshold) was paid to the installer through a real Squads
-   two-of-three multisig. Execution with one approval was proven to fail.
+   two-of-three multisig. Execution with one approval was proven to fail. Note: `multisig.log`
+is a **resumed run** after that payment had already executed in the
+prior run, which is why it shows the installer receiving 0 in the
+resumed execution step; the actual payment transaction is
+`4GF9ghXPPM4z59nkPioiK13XTtDcet4JuAPdUViDYTm18SAhgmncir4EPrYPNuaWZUn35aU86EGrWvbTAh8uRaxM`
+(devnet, see `RESULTS3.md`).
 
 The multisig members in that campaign were **demo wallets controlled by
 one operator**, not three independently controlled household
