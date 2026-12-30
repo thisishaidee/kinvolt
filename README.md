@@ -22,13 +22,12 @@ installation ownership, repayment, or financial returns.
 - DBC config: `GUAMWSkjWsZ1YPsQTM47HPqdYk2WsjX5EHfLwCaEgCM2`
 - Fee claimer / leftover receiver: `d1dfyseiCsk1xw8TVagMVG9jEeAU6xkdGhS6wRcrEmg`
 
-**Fee claimer custody disclosure (pending confirmation).** The fee
-claimer above is a **single wallet, not a multisig**. If this pool
-graduates, whoever controls that wallet receives the 90% migration
-fee, about **9.4 SOL** at the 10.485239993 SOL threshold. Who holds
-that wallet, and Haidee's access to it, is **confirmation pending**
-with the launch operator; this README will be updated once custody is
-confirmed in writing. The fee claimer cannot be changed on the
+**Fee claimer custody disclosure.** The fee claimer above is a
+**single wallet, not a multisig**. If this pool graduates, whoever
+controls that wallet receives the 90% migration fee, about **9.4 SOL**
+at the 10.485239993 SOL threshold. **Haidee owns and controls that
+wallet** and confirmed he has full access to it. The fee claimer
+cannot be changed on the
 existing config. Before any real installation funds are accepted, a
 new campaign must use a 2-of-3 multisig fee claimer with independent
 signers, evidence approval before installer payment, and a written
