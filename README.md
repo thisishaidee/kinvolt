@@ -159,6 +159,8 @@ power allocation). `app/screen1-mockup.html`,
 `app/screen2-mockup.html` and `app/screen3-mockup.html` are the
 individual screen mockups. Superseded duplicates are kept in `archive/` (mockup.html, logo-options.html); the three screen mockups remain in `app/` as current samples.
 
+The React and TypeScript app is in `app-react/` (landing page plus Fund, Verify, Spend power, States and Proof screens). Preview: https://kinvolt-react-preview.vercel.app
+
 Interactions on the website simulate or replay recorded figures; they do
 not submit transactions. Recorded on-chain transactions are linked from
 the page.
